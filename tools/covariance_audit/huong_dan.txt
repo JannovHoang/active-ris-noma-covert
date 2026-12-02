@@ -1,0 +1,136 @@
+DOI CHIEU COVARIANCE TREN DEVELOPMENT - ACTIVE RIS NOMA
+
+Muc dich: so sanh DEP Gamma cu, DEP Gamma co covariance va DEP empirical
+tren dung cac allocation da luu va bank development_audit doc lap voi PSO.
+Khong thay phan bo, khong toi uu lai, khong train, khong dung final test.
+
+1. Giai nen
+Luu ZIP thanh G:\Research\covariance_audit.zip.
+Mo PowerShell va chay:
+
+Expand-Archive -LiteralPath "G:\Research\covariance_audit.zip" -DestinationPath "G:\Research" -Force
+
+Sau giai nen phai co:
+G:\Research\covariance_audit\audit_covariance.py
+Neu hien them mot thu muc long cung ten, hay dua thu muc trong ra dung vi tri.
+
+2. Mo dung du an va khai bao duong dan
+
+cd "G:\Research\Active-RIS-NOMA"
+$py = "G:\Research\venvs\ris_noma_5b\Scripts\python.exe"
+$tool = "G:\Research\covariance_audit\audit_covariance.py"
+$dev = "G:\Research\Active-RIS-NOMA\results\step7h_development32"
+$out = "G:\Research\Active-RIS-NOMA\results\covariance_audit"
+Test-Path $py
+Test-Path $tool
+Test-Path "$dev\audit"
+Test-Path "$dev\source_snapshot\step7h\frozen_runtime\ris_noma\dep.py"
+
+Bon lenh Test-Path phai tra True. Cac dong gan bien khong in gi la binh
+thuong. Neu luu du an o noi khac, sua cac duong dan o buoc nay.
+
+3. Kiem tra thu vien
+
+& $py -c "import sys,numpy,scipy; print(sys.executable); print('NumPy',numpy.__version__); print('SciPy',scipy.__version__)"
+
+Script chi can NumPy va SciPy, khong can nap checkpoint hoac PyTorch.
+Neu bao ModuleNotFoundError cho NumPy/SciPy, dung dung moi truong tren:
+
+& $py -m pip install numpy scipy
+
+Khong can nang cap thu vien neu lenh kiem tra da chay duoc.
+
+4. Kiem tra dau vao, chua sinh lai bank
+
+& $py $tool --development $dev --check
+
+Ket qua mong doi: ready=true, completed_bank_groups=64, layouts=16,
+public_counts=[2,3,4,5], saved_proposal_rows=18432,
+audit_samples_per_group=100000.
+Neu khac, khong sua con so cho giong; hay kiem tra dung bo development32.
+
+5. Chay nhanh 4 nhom dau tien, moi K mot nhom
+
+& $py $tool --development $dev --output $out --quick
+
+Script xu ly 4 bank, 32 tinh huong, 1152 luot allocation. Theo doi cac
+dong [1/4] den [4/4], sau do completed=true. Day la phep kiem tra nhanh,
+khong phai ket qua tren toan bo development.
+
+6. Chay toan bo development
+
+& $py $tool --development $dev --output $out --full
+
+Theo doi [1/64] den [64/64]. Bon nhom cua buoc quick duoc tai su dung
+tu cache neu cung input va thu vien. Kiem tra cached khong phai loi.
+Ket qua day du co 64 bank, 512 tinh huong, 18432 luot allocation.
+Moi bank co 100000 realization va duoc dung chung cho cac nghiem cua
+nhom do. 18432 allocation khong phai 18432 bo tri doc lap.
+
+Co the chay lai dung lenh --full sau khi bi ngat. Cac nhom da hoan
+thanh duoc doc tu cache_jobs; nhom dang tinh do se duoc tinh lai.
+Khong sua cac cache bang tay. Neu thay input hoac doi phien ban thu
+vien, hay chon output moi thay vi xoa guard hoac bo kiem tra.
+
+7. Doc ket qua
+
+notepad "$out\summary.json"
+Import-Csv "$out\by_method_budget.csv" | Format-Table method,budget,mae_old,mae_with_covariance,full_decision_changes -AutoSize
+
+Cac file quan trong:
+- summary.json: tong hop ket qua va kiem tra tai lap.
+- comparison_rows.csv: so sanh tung luot allocation.
+- by_method_budget.csv: tong hop rieng theo phuong phap va ngan sach.
+- by_case.csv: tong hop theo moi tinh huong.
+- bank_moments.csv: correlation, covariance va moment tung bank.
+- cache_jobs/: du lieu trung gian de tiep tuc khi chay lai.
+
+mae_old: trung binh |Gamma cu - empirical| tren cac luot dang xet.
+mae_with_covariance: trung binh |Gamma co covariance - empirical|.
+gamma_change_abs_max: thay doi DEP Gamma lon nhat khi them covariance.
+gamma_only_decision_changes: so luot doi ket luan neu chi xet Gamma.
+full_decision_changes: so luot doi ket luan day du khi chi thay Gamma;
+empirical lower bound, QoS va outage van giu nguyen nhu da luu.
+
+Sai khac Gamma so voi empirical la so sanh voi uoc luong mau, khong
+phai sai so da biet so voi phan phoi that. Hai gia tri MAE rat gan nhau
+khong du de tuyen bo mot phuong phap chinh xac hon trong tong the.
+
+8. Neu gap loi
+- Duong dan khong ton tai: kiem tra cac Test-Path o buoc 2.
+- Wrong/missing frozen runtime: bo development can co source_snapshot;
+  khong thay bang ma live da sua. Neu co ban snapshot dung o noi khac,
+  co the them --runtime "DUONG_DAN_DEN_FROZEN_RUNTIME".
+- Audit receipt does not match: file du lieu khong khop ban luu;
+  khong tu sua receipt. Dung ban archive nguyen ven.
+- Baseline Gamma/Empirical DEP did not reproduce: script dung lai de
+  tranh so sanh tren mot bank khac. Giu thong bao loi va version NumPy,
+  SciPy; khong tang tolerance de ep chay qua.
+- Cache differs: chon output moi neu doi input hoac moi truong thu vien.
+
+9. Du lieu trong ZIP
+results/ chua ket qua doi chieu da tinh san, khong phai thu muc ket
+qua goc cua du an. Lenh tren tao $out rieng tren may ban.
+Khong copy de results/ nay vao step7h_development32 hay step7h_test40.
+Doc output/pdf/covariance_report.pdf de xem ket luan va gioi han dien giai.
+
+10. Pham vi
+Chi doi chieu covariance. Chua them rang buoc RF/gain, chua sua bounds
+m_b, chua sua mo hinh nhieu scalar, chua tao nhan moi va chua train.
+Bank audit duoc tai tao voi entropy goc; Gamma cu duoc doi chieu cho
+tat ca allocation. Mot empirical DEP duoc tinh lai truc tiep tren moi
+bank de kiem tra tinh tuong thich voi ban luu, cac empirical con lai
+duoc doc tu ket qua goc. Cac file nguon duoc kiem tra noi dung truoc/sau.
+
+11. Tao lai PDF (tuy chon)
+audit_covariance.py thuc hien doi chieu; build_report.py chi tao bao cao
+tu ket qua da co trong results/. Khong can chay build_report.py de audit.
+Neu muon tao lai PDF, build_report.py can them matplotlib, reportlab,
+Pillow. Chi cai neu moi truong chua co cac thu vien nay:
+
+& $py -m pip install matplotlib reportlab pillow
+cd "G:\Research\covariance_audit"
+& $py .\build_report.py
+
+PDF duoc ghi vao output/pdf/covariance_report.pdf. Anh do thi nam trong
+assets/covariance.png va assets/covariance.pdf.
