@@ -1,0 +1,118 @@
+RF search group 1/5 cached=True
+RF search group 2/5 cached=True
+RF search group 3/5 cached=True
+RF search group 4/5 cached=True
+RF search group 5/5 cached=True
+All paired PSO proposals frozen. Opening independent development audit banks.
+RF audit group 1/5 cached=True
+RF audit group 2/5 cached=True
+RF audit group 3/5 cached=True
+RF audit group 4/5 cached=True
+RF audit group 5/5 cached=True
+{
+  "schema": "mean_rf_pso_pilot_v1",
+  "completed": true,
+  "mode": "quick",
+  "preflight": {
+    "stage": "development",
+    "completed_bank_groups": 64,
+    "layouts": 1,
+    "public_counts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "saved_proposal_rows": 18432,
+    "audit_samples_per_group": 100000,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "python": "3.12.16",
+    "code_and_input_signature": "22447dd0b1858c6e3e36d3fb5c96739542f115f199bd6e4c12368f0a36021247",
+    "runtime_path": "/workspace/scratch/691548220774/github_complete_7h_20261121/project/results/step7h_development32/source_snapshot/step7h/frozen_runtime",
+    "mode": "quick",
+    "cases": 5,
+    "planned_pso_runs": 10,
+    "planned_objective_evaluations": 1500,
+    "audit_rows": 10,
+    "search_samples": 10000,
+    "audit_samples": 100000,
+    "fresh_audit_stream": 11011,
+    "new_training_runs": 0,
+    "final_test_used": false,
+    "rf_profile": {
+      "profile_id": "research_mean_rf_10w_1w_gain30db",
+      "alice_mean_rf_max_w": 10.0,
+      "ris_mean_rf_max_w": 1.0,
+      "element_power_gain_max": 1000.0
+    }
+  },
+  "new_pso_runs": 10,
+  "new_training_runs": 0,
+  "objective_evaluations": 1500,
+  "pso_runs_executed_this_invocation": 0,
+  "pso_runs_reused_from_cache": 10,
+  "paired_comparisons": 5,
+  "same_initial_normalized_swarm_all_pairs": true,
+  "same_initial_physical_swarm_pairs": 0,
+  "physical_pass_changed_pairs": 1,
+  "passes_gained": 1,
+  "passes_lost": 0,
+  "rf_limited_rf_failures": 0,
+  "rf_limited_rf_violating_search_evaluations": 0,
+  "by_variant_budget": [
+    {
+      "variant": "base",
+      "budget": 150,
+      "runs": 5,
+      "passed": 4,
+      "pass_rate": 0.8,
+      "communication_passed": 5,
+      "rf_passed": 4,
+      "communication_passed_but_rf_failed": 1,
+      "mean_gated_bob_rate": 4.128448848744268,
+      "mean_rate_passed": 5.160561060930336,
+      "mean_rate_all_proposals": 5.229859191551266,
+      "mean_s": 0.4591377099119954,
+      "min_s": 0.2606725809741683,
+      "max_s": 0.691427299441884,
+      "max_alice_mean_rf_w": 1.2713007091743478,
+      "max_ris_mean_rf_w": 1.1889346400758591,
+      "max_rho2": 1575.979701571479,
+      "mean_pso_seconds_with_observer": 0.13774319059994014
+    },
+    {
+      "variant": "rf_limited",
+      "budget": 150,
+      "runs": 5,
+      "passed": 5,
+      "pass_rate": 1.0,
+      "communication_passed": 5,
+      "rf_passed": 5,
+      "communication_passed_but_rf_failed": 0,
+      "mean_gated_bob_rate": 5.2298643273880305,
+      "mean_rate_passed": 5.2298643273880305,
+      "mean_rate_all_proposals": 5.2298643273880305,
+      "mean_s": 0.29164217667754677,
+      "min_s": 0.1744260301594415,
+      "max_s": 0.42883549979022145,
+      "max_alice_mean_rf_w": 1.4196048277461668,
+      "max_ris_mean_rf_w": 0.7373984089856271,
+      "max_rho2": 528.0705849867022,
+      "mean_pso_seconds_with_observer": 0.1293896584000322
+    }
+  ],
+  "s_interval_lower_min": 0.05,
+  "s_interval_upper_min": 0.581551978077433,
+  "s_interval_upper_max": 0.581551978077433,
+  "original_files_verified_unchanged": 505,
+  "manifest_sha256": "3694d1f782a28f160d27dad13c3c5b11b145c44435e4917ec2020bc0b1bce463",
+  "allocations_sha256": "032ee7b853c8ef1e2003c0e45ac5dc474f68aa75d3f7e155ca16c6bf89cc2263",
+  "seconds": 0.16361100999984046,
+  "final_test_used": false,
+  "rf_interval_rule": "Exact mean RF, monotonicity certified on inherited s interval",
+  "audit_rule": "Same full-covariance Gamma + empirical DEP/DKW + inherited QoS/outage point/confidence checks + exact mean RF/gain caps for both variants",
+  "scope": "Development PSO pilot only. No global optimum, deployment, device certification or generalization claim.",
+  "timing_scope": "PSO plus passive observer; excludes channel generation and audit; not deployment latency"
+}

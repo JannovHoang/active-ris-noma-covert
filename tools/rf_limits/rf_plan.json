@@ -1,0 +1,422 @@
+{
+  "schema": "mean_rf_pso_pilot_v1",
+  "development_plan_sha256": "c93b4d2a1e5b351d8c11181b4e6d94b784148f7360257dc437b07dc758fd7bdc",
+  "dependency_text_sha256": {
+    "compare_bounds": "c47d85a193263910825bf593142a11cf77526329136a05a5f38fafae63e42310",
+    "compare_pso": "4aad64dbc034fedadceb04a3d877a13014dd87fd11527622a3fa3b05ce06e435",
+    "audit_covariance": "cb8209df69acc35bd2e786d2f876fd0bfef6a262cb1c8af8072486a1be2ec751"
+  },
+  "layout_ids": [
+    8300,
+    8301,
+    8302,
+    8303,
+    8304,
+    8305,
+    8306,
+    8307
+  ],
+  "public_counts": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "selection_rules": {
+    "8300": "min_xi",
+    "8301": "max_xi",
+    "8302": "min_power",
+    "8303": "max_power",
+    "8304": "min_xi",
+    "8305": "max_xi",
+    "8306": "min_power",
+    "8307": "max_power"
+  },
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "budgets": [
+    150,
+    1800
+  ],
+  "variants": [
+    "base",
+    "rf_limited"
+  ],
+  "streams": {
+    "search": 11001,
+    "pso": 11003,
+    "audit_quick": 11011,
+    "audit_full": 11012
+  },
+  "profile": {
+    "profile_id": "research_mean_rf_10w_1w_gain30db",
+    "alice_mean_rf_max_w": 10.0,
+    "ris_mean_rf_max_w": 1.0,
+    "element_power_gain_max": 1000.0
+  },
+  "profile_status": "Research scenario, not a selected or measured device. Gain cap applies to rho squared.",
+  "s_interval_rule": "Exact H1 mean RF with inherited nominal budget; monotonicity certificate and Brent solve; retain inherited s floor/ceiling.",
+  "base_definition": "Full-covariance Gamma, public-QoS mb cap, inherited s bounds; no RF bounds during search.",
+  "rf_limited_definition": "Same evaluator/mb cap/PSO; exact mean RF/gain interval for s during search.",
+  "common_audit": "Both variants checked against identical communication-statistical AND mean-RF/gain requirements.",
+  "pairing": "Same initial normalized coordinates, seed, search/audit banks and budget. Different s decoder means physical initial swarms may differ.",
+  "sensitivity": {
+    "ris_caps_w": [
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      10.0
+    ],
+    "gain_caps_db": [
+      20.0,
+      30.0,
+      40.0
+    ],
+    "scope": "Deterministic domain diagnostics only; no outcome-based choice of the main profile."
+  },
+  "bootstrap_seed": 11051,
+  "bootstrap_resamples": 2000,
+  "case_selection": "One original-LHS input-extreme case per fresh layout; repeated at K=2..6, chosen before any pilot output.",
+  "scope": "Development-only PSO pilot, no final-test data, no training, no change to archived source, labels, weights or benchmarks.",
+  "references": [
+    {
+      "title": "Robust Transmission Design for Active RIS-Aided Systems",
+      "authors": "Jinho Yang, Hyeongtaek Lee, Junil Choi",
+      "url": "https://arxiv.org/abs/2504.00376",
+      "use": "Per-element power-gain limit and 30 dB simulation setting only; not its other parameters."
+    },
+    {
+      "title": "Enhancing Throughput in IoT Networks: The Impact of Active RIS on Wireless Powered Communication Systems",
+      "authors": "Iqra Hameed, Insoo Koo",
+      "url": "https://doi.org/10.3390/electronics13071402",
+      "use": "Example active-RIS budget of 30 dBm; different architecture, not device validation."
+    }
+  ],
+  "cases": [
+    {
+      "job_id": "validation_l008300_k2",
+      "layout_id": 8300,
+      "n_public": 2,
+      "case_index": 7,
+      "power_dbm": 32.344745044767095,
+      "xi": 0.7622451653549083
+    },
+    {
+      "job_id": "validation_l008300_k3",
+      "layout_id": 8300,
+      "n_public": 3,
+      "case_index": 7,
+      "power_dbm": 32.344745044767095,
+      "xi": 0.7622451653549083
+    },
+    {
+      "job_id": "validation_l008300_k4",
+      "layout_id": 8300,
+      "n_public": 4,
+      "case_index": 7,
+      "power_dbm": 32.344745044767095,
+      "xi": 0.7622451653549083
+    },
+    {
+      "job_id": "validation_l008300_k5",
+      "layout_id": 8300,
+      "n_public": 5,
+      "case_index": 7,
+      "power_dbm": 32.344745044767095,
+      "xi": 0.7622451653549083
+    },
+    {
+      "job_id": "validation_l008300_k6",
+      "layout_id": 8300,
+      "n_public": 6,
+      "case_index": 7,
+      "power_dbm": 32.344745044767095,
+      "xi": 0.7622451653549083
+    },
+    {
+      "job_id": "validation_l008301_k2",
+      "layout_id": 8301,
+      "n_public": 2,
+      "case_index": 3,
+      "power_dbm": 37.99904179046447,
+      "xi": 0.9291979650381522
+    },
+    {
+      "job_id": "validation_l008301_k3",
+      "layout_id": 8301,
+      "n_public": 3,
+      "case_index": 3,
+      "power_dbm": 37.99904179046447,
+      "xi": 0.9291979650381522
+    },
+    {
+      "job_id": "validation_l008301_k4",
+      "layout_id": 8301,
+      "n_public": 4,
+      "case_index": 3,
+      "power_dbm": 37.99904179046447,
+      "xi": 0.9291979650381522
+    },
+    {
+      "job_id": "validation_l008301_k5",
+      "layout_id": 8301,
+      "n_public": 5,
+      "case_index": 3,
+      "power_dbm": 37.99904179046447,
+      "xi": 0.9291979650381522
+    },
+    {
+      "job_id": "validation_l008301_k6",
+      "layout_id": 8301,
+      "n_public": 6,
+      "case_index": 3,
+      "power_dbm": 37.99904179046447,
+      "xi": 0.9291979650381522
+    },
+    {
+      "job_id": "validation_l008302_k2",
+      "layout_id": 8302,
+      "n_public": 2,
+      "case_index": 2,
+      "power_dbm": 30.251634089218232,
+      "xi": 0.7726944776637338
+    },
+    {
+      "job_id": "validation_l008302_k3",
+      "layout_id": 8302,
+      "n_public": 3,
+      "case_index": 2,
+      "power_dbm": 30.251634089218232,
+      "xi": 0.7726944776637338
+    },
+    {
+      "job_id": "validation_l008302_k4",
+      "layout_id": 8302,
+      "n_public": 4,
+      "case_index": 2,
+      "power_dbm": 30.251634089218232,
+      "xi": 0.7726944776637338
+    },
+    {
+      "job_id": "validation_l008302_k5",
+      "layout_id": 8302,
+      "n_public": 5,
+      "case_index": 2,
+      "power_dbm": 30.251634089218232,
+      "xi": 0.7726944776637338
+    },
+    {
+      "job_id": "validation_l008302_k6",
+      "layout_id": 8302,
+      "n_public": 6,
+      "case_index": 2,
+      "power_dbm": 30.251634089218232,
+      "xi": 0.7726944776637338
+    },
+    {
+      "job_id": "validation_l008303_k2",
+      "layout_id": 8303,
+      "n_public": 2,
+      "case_index": 5,
+      "power_dbm": 39.72742750891384,
+      "xi": 0.8399709538547587
+    },
+    {
+      "job_id": "validation_l008303_k3",
+      "layout_id": 8303,
+      "n_public": 3,
+      "case_index": 5,
+      "power_dbm": 39.72742750891384,
+      "xi": 0.8399709538547587
+    },
+    {
+      "job_id": "validation_l008303_k4",
+      "layout_id": 8303,
+      "n_public": 4,
+      "case_index": 5,
+      "power_dbm": 39.72742750891384,
+      "xi": 0.8399709538547587
+    },
+    {
+      "job_id": "validation_l008303_k5",
+      "layout_id": 8303,
+      "n_public": 5,
+      "case_index": 5,
+      "power_dbm": 39.72742750891384,
+      "xi": 0.8399709538547587
+    },
+    {
+      "job_id": "validation_l008303_k6",
+      "layout_id": 8303,
+      "n_public": 6,
+      "case_index": 5,
+      "power_dbm": 39.72742750891384,
+      "xi": 0.8399709538547587
+    },
+    {
+      "job_id": "validation_l008304_k2",
+      "layout_id": 8304,
+      "n_public": 2,
+      "case_index": 0,
+      "power_dbm": 35.31615511777491,
+      "xi": 0.7523040205853896
+    },
+    {
+      "job_id": "validation_l008304_k3",
+      "layout_id": 8304,
+      "n_public": 3,
+      "case_index": 0,
+      "power_dbm": 35.31615511777491,
+      "xi": 0.7523040205853896
+    },
+    {
+      "job_id": "validation_l008304_k4",
+      "layout_id": 8304,
+      "n_public": 4,
+      "case_index": 0,
+      "power_dbm": 35.31615511777491,
+      "xi": 0.7523040205853896
+    },
+    {
+      "job_id": "validation_l008304_k5",
+      "layout_id": 8304,
+      "n_public": 5,
+      "case_index": 0,
+      "power_dbm": 35.31615511777491,
+      "xi": 0.7523040205853896
+    },
+    {
+      "job_id": "validation_l008304_k6",
+      "layout_id": 8304,
+      "n_public": 6,
+      "case_index": 0,
+      "power_dbm": 35.31615511777491,
+      "xi": 0.7523040205853896
+    },
+    {
+      "job_id": "validation_l008305_k2",
+      "layout_id": 8305,
+      "n_public": 2,
+      "case_index": 6,
+      "power_dbm": 36.714428821761786,
+      "xi": 0.9491447331564408
+    },
+    {
+      "job_id": "validation_l008305_k3",
+      "layout_id": 8305,
+      "n_public": 3,
+      "case_index": 6,
+      "power_dbm": 36.714428821761786,
+      "xi": 0.9491447331564408
+    },
+    {
+      "job_id": "validation_l008305_k4",
+      "layout_id": 8305,
+      "n_public": 4,
+      "case_index": 6,
+      "power_dbm": 36.714428821761786,
+      "xi": 0.9491447331564408
+    },
+    {
+      "job_id": "validation_l008305_k5",
+      "layout_id": 8305,
+      "n_public": 5,
+      "case_index": 6,
+      "power_dbm": 36.714428821761786,
+      "xi": 0.9491447331564408
+    },
+    {
+      "job_id": "validation_l008305_k6",
+      "layout_id": 8305,
+      "n_public": 6,
+      "case_index": 6,
+      "power_dbm": 36.714428821761786,
+      "xi": 0.9491447331564408
+    },
+    {
+      "job_id": "validation_l008306_k2",
+      "layout_id": 8306,
+      "n_public": 2,
+      "case_index": 7,
+      "power_dbm": 30.467120295054677,
+      "xi": 0.8563362032031715
+    },
+    {
+      "job_id": "validation_l008306_k3",
+      "layout_id": 8306,
+      "n_public": 3,
+      "case_index": 7,
+      "power_dbm": 30.467120295054677,
+      "xi": 0.8563362032031715
+    },
+    {
+      "job_id": "validation_l008306_k4",
+      "layout_id": 8306,
+      "n_public": 4,
+      "case_index": 7,
+      "power_dbm": 30.467120295054677,
+      "xi": 0.8563362032031715
+    },
+    {
+      "job_id": "validation_l008306_k5",
+      "layout_id": 8306,
+      "n_public": 5,
+      "case_index": 7,
+      "power_dbm": 30.467120295054677,
+      "xi": 0.8563362032031715
+    },
+    {
+      "job_id": "validation_l008306_k6",
+      "layout_id": 8306,
+      "n_public": 6,
+      "case_index": 7,
+      "power_dbm": 30.467120295054677,
+      "xi": 0.8563362032031715
+    },
+    {
+      "job_id": "validation_l008307_k2",
+      "layout_id": 8307,
+      "n_public": 2,
+      "case_index": 1,
+      "power_dbm": 39.97346779363531,
+      "xi": 0.8470421768455528
+    },
+    {
+      "job_id": "validation_l008307_k3",
+      "layout_id": 8307,
+      "n_public": 3,
+      "case_index": 1,
+      "power_dbm": 39.97346779363531,
+      "xi": 0.8470421768455528
+    },
+    {
+      "job_id": "validation_l008307_k4",
+      "layout_id": 8307,
+      "n_public": 4,
+      "case_index": 1,
+      "power_dbm": 39.97346779363531,
+      "xi": 0.8470421768455528
+    },
+    {
+      "job_id": "validation_l008307_k5",
+      "layout_id": 8307,
+      "n_public": 5,
+      "case_index": 1,
+      "power_dbm": 39.97346779363531,
+      "xi": 0.8470421768455528
+    },
+    {
+      "job_id": "validation_l008307_k6",
+      "layout_id": 8307,
+      "n_public": 6,
+      "case_index": 1,
+      "power_dbm": 39.97346779363531,
+      "xi": 0.8470421768455528
+    }
+  ]
+}
