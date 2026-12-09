@@ -3,7 +3,6 @@ import argparse
 import html
 import json
 from pathlib import Path
-import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -94,7 +93,7 @@ def build(results, output):
             f"{index[('qos_bound', method)]['mean_gated_bob_rate']:.6f}"] for method in METHODS]
 
     para("GNN/MLP khởi tạo PSO có cận công suất", "title")
-    para("Kết quả development với checkpoint giữ nguyên và hướng dẫn chạy trên Windows")
+    para("Kết quả development với checkpoint GNN và MLP được giữ nguyên")
     para("Phép thử đánh giá cận trên m_b từ QoS công khai trong sáu phương pháp. Mạng vẫn dùng checkpoint, head và normalizer đã chọn; chỉ xử lý đầu ra bằng quy tắc cắt cận được ghi rõ và thay miền tìm kiếm PSO. Không có lượt huấn luyện mới.")
     table(["Nội dung", "Giá trị"], [
         ["Phạm vi", f"{data['preflight']['layouts']} bố trí mới; K=2..6; {data['preflight']['cases']} case"],
@@ -109,7 +108,7 @@ def build(results, output):
     table(["Phương pháp", "B", "Đạt cũ", "Đạt cận", "Rate cũ", "Rate cận"], comparison(data["by_method"]), [.26, .07, .13, .13, .205, .205])
     para("Rate trong bảng là rate tính trượt: lấy0 cho nghiệm không qua kiểm định rồi trung bình mọi lượt, đơn vị bit/s/Hz. Cột mean_rate_passed trong CSV báo riêng rate chỉ trên nghiệm đạt. Đạt là kiểm định vật lý, không phải giống nhãn.", "small")
     env = data["preflight"]
-    para(f"Nguồn: {results.name}/summary.json; Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}, Torch {env['torch']}. Bản đi kèm ZIP là kết quả môi trường tham chiếu, không phải xác nhận kết quả trên máy Windows của bạn.", "small")
+    para(f"Nguồn: {results.name}/summary.json; Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}, Torch {env['torch']}. Metadata môi trường thuộc lượt kết quả được chỉ định.", "small")
     story.append(PageBreak())
 
     para("K=6 và đóng góp của khởi tạo mạng", "title")
@@ -156,41 +155,6 @@ def build(results, output):
          f"{1000*index[('qos_bound', m)]['mean_allocation_seconds_with_input_bank']:.3f}"] for m in METHODS], [.30, .23, .23, .24])
     para("Thời gian gồm CPU warm inference và PSO có passive observer; loại cold load,warm-up và audit. Cột có bank cộng chi phí tạo một input bank cho tình huống, không chia cho sáu phương pháp. Đây không phải đo độ trễ triển khai gồm CSI và điều khiển phần cứng, cũng không thay trực tiếp bảng timing của paper cũ.")
     para("Cần xem đồng thời pass rate và rate. Gated rate có thể tăng chủ yếu do giảm số nghiệm trượt. Nếu GNN và MLP gần nhau, giữ kết luận đúng mức; nếu cận làm mất pass ở một vài seed, giữ nguyên các dòng đó. Ngân sách cố định không tự chứng minh hội tụ nhanh hơn.")
-    story.append(PageBreak())
-
-    para("Hướng dẫn thực hiện trên Windows", "title")
-    guide = (HERE / "huong_dan.txt").read_text(encoding="utf-8-sig")
-    lines = guide[guide.index("4. KIỂM TRA GIT"):].splitlines()
-    paragraph, code, in_code = [], [], False
-
-    def flush():
-        if paragraph:
-            if any(re.match(r"^[A-Z]:\\", x) for x in paragraph):
-                story.append(Paragraph("<br/>".join(html.escape(x) for x in paragraph), styles["small"]))
-            else:
-                para(" ".join(paragraph))
-            paragraph.clear()
-
-    for line in lines:
-        if line == "[CODE]":
-            flush()
-            in_code, code = True, []
-        elif line == "[/CODE]":
-            story.append(KeepTogether([Preformatted("\n".join(code), styles["code"])]))
-            in_code = False
-        elif in_code:
-            code.append(line)
-        elif re.match(r"^\d+\. ", line):
-            flush()
-            if line.startswith(("6. ", "8. ", "9. ")):
-                story.append(PageBreak())
-            para(line, "head")
-        elif not line.strip():
-            flush()
-        else:
-            paragraph.append(line.strip())
-    flush()
-
     def footer(canvas, doc):
         canvas.setFillColor(colors.HexColor("#53636D"))
         canvas.setFont("PSans", 7)

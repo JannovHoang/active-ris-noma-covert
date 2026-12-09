@@ -1,40 +1,28 @@
-# Bob power bounds in PSO
+Bob-power bounds in PSO
+=======================
 
-This development pilot compares the original Bob-power interval with necessary
-upper bounds derived from the public users' mean-rate requirements. It uses four
-fresh layouts, K=2..6, three PSO seeds and budgets of 150 and 1800 evaluations.
+Compares the legacy Bob-share interval with necessary upper bounds derived
+from public mean-rate QoS. The three domains are legacy, qos_bound and
+search_bound. All use full-covariance Gamma and the same independent audit.
+Original audit QoS is 0.20 bit/s/Hz; 0.21 is a search target with margin.
 
-The three search domains are `legacy`, `qos_bound` and `search_bound`. Every
-domain uses the full-covariance Gamma evaluator. The physical audit retains the
-original public QoS of 0.20 bit/s/Hz, empirical DEP/DKW and the saved QoS/outage
-confidence checks. The 0.21 requirement is a search margin only.
+Requirements: NumPy, SciPy, tools/covariance_audit and the authenticated
+results/step7h_development32 snapshot. Run from the repository root:
 
-Install this directory at `tools/power_bounds`, beside the existing
-`tools/covariance_audit`. The saved development data and frozen runtime must be
-present at `results/step7h_development32`. Run from the repository root using the
-same NumPy/SciPy environment as the existing covariance comparison:
+    python tools/power_bounds/compare_bounds.py --check
+    python tools/power_bounds/test_bounds.py -v
+    python tools/power_bounds/compare_bounds.py --quick
+    python tools/power_bounds/compare_bounds.py --full
 
-```powershell
-python tools/power_bounds/compare_bounds.py --check
-python tools/power_bounds/test_bounds.py -v
-python tools/power_bounds/compare_bounds.py --quick
-python tools/power_bounds/compare_bounds.py --full
-```
+The full experiment has four layouts, K=2..6, three seeds and budgets of
+150/1800 evaluations: 360 PSO runs and 351000 objective calls. The plan is
+bounds_plan.json; default output is results/power_bounds. Receipted caches
+are reused only for matching code, plans, inputs and numerical environments.
 
-The full comparison executes 360 PSO runs and 351000 objective evaluations.
-The default output is `results/power_bounds`; quick output is separate.
-All searches are frozen before fresh audit banks are generated. Cached groups
-are reused only when their receipts, code, plan and environment match.
+reference/ contains the reference run. output/pdf/bounds_report.pdf records
+the mathematical bound and measured results. Rebuilding it with
+build_report.py additionally requires Matplotlib and ReportLab.
 
-The normalized initial swarms and random streams match across domains. Physical
-initial allocations differ when a cap changes the mapping. Nonbinding controls
-must reproduce the entire trajectory and final allocation exactly.
-
-`reference/` contains the completed reference run, not a user's local run.
-`huong_dan.txt` gives the full Vietnamese Windows and Git walkthrough. The
-included PDF explains the bound and the measured results. Rebuilding a PDF with
-`build_report.py` requires ReportLab and Matplotlib; running the pilot does not.
-
-This pilot changes neither the original benchmark nor the neural models, uses
-no final-test data and performs no training. A tighter necessary domain does
-not guarantee a better result from PSO under a fixed evaluation budget.
+Normalized initial coordinates match across domains; physical initial
+allocations can differ. No training or final-test data are used. A valid
+necessary bound does not guarantee improved finite-budget PSO performance.
