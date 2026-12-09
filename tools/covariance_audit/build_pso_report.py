@@ -1,9 +1,8 @@
-"""Build the Vietnamese PSO covariance report and PowerShell walkthrough."""
+"""Build the Vietnamese PSO covariance results report."""
 import argparse
 from pathlib import Path
 import html
 import json
-import re
 
 import matplotlib
 from reportlab.lib import colors
@@ -56,7 +55,7 @@ def build(results, output):
         story.extend([block, Spacer(1, 3 * mm)])
 
     para("PSO: đối chiếu covariance khi tìm nghiệm", "title")
-    para("Báo cáo kết quả tham chiếu và hướng dẫn chạy trên dự án Active RIS - NOMA")
+    para("Báo cáo kết quả đối chiếu covariance trong tìm kiếm PSO")
     para("Lần thử này thực sự chạy lại PSO. Hai phiên bản dùng cùng dữ liệu tìm kiếm, khởi tạo, chuỗi số ngẫu nhiên và ngân sách; chỉ biểu thức phương sai Gamma trong hàm đánh giá khác nhau. Toàn bộ nghiệm được khóa trước khi chấm bằng bank audit mới.")
     table(["Nội dung", "Kết quả"], [
         ["Phạm vi", "16 tình huống; 4 bố trí development; K=2..5"],
@@ -73,7 +72,7 @@ def build(results, output):
         ["Thời gian lần gọi", f"{data['seconds']:.2f} giây; phụ thuộc máy và cache"],
     ], [.53, .47])
     env = data["preflight"]
-    para(f"Môi trường tạo kết quả này: Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}. Kết quả trên máy bạn cần được đối chiếu riêng; không coi đây là lượt đã chạy trên Windows của bạn.", "small")
+    para(f"Môi trường tạo kết quả này: Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}. Các giá trị trong báo cáo được đọc từ summary.json của lượt tham chiếu được chỉ định.", "small")
     story.append(PageBreak())
     para("Đọc kết quả đúng phạm vi", "title")
     table(["Phương sai", "B", "Đạt / lượt", "Rate tính trượt", "Rate chỉ ca đạt"], [
@@ -88,43 +87,6 @@ def build(results, output):
     para("Số cặp đổi đầu ra có thể lớn hơn số cặp đổi quỹ đạo: gbest có thể thay đổi ở lần đánh giá cuối cùng, khi không còn bước cập nhật vị trí particle tiếp theo. Các hash vị trí pbest/gbest được ghi riêng để kiểm tra hiện tượng này.")
     para("Bộ chấm chung áp dụng Gamma đầy đủ covariance, empirical DEP kèm DKW, các kiểm tra QoS/outage và cận thống kê cũ cho cả hai phiên bản. Cột passed_original_checker lưu thêm kết luận theo Gamma cũ. Như vậy hai thuật toán không được hưởng hai tiêu chuẩn kiểm định khác nhau.")
     para("Kết luận hiện tại: covariance có thể đổi quỹ đạo hoặc nhãn PSO, nhưng pilot chưa cho thấy tác động đáng kể tới rate hoặc đạt/trượt. Chưa có căn cứ yêu cầu tạo lại toàn bộ nhãn và train lại benchmark cũ chỉ từ kết quả này. Đây không phải chứng minh tương đương trên mọi bố trí, seed hay chế độ nhiễu.")
-    story.append(PageBreak())
-    para("Hướng dẫn PowerShell từng bước", "title")
-    guide = (HERE / "huong_dan_pso.txt").read_text(encoding="utf-8-sig")
-    lines = guide.splitlines()[2:]
-    paragraph, code, in_code = [], [], False
-
-    def flush_paragraph():
-        if paragraph:
-            if paragraph[0].startswith("Dự án hiện tại:"):
-                # Tach moi nhan/duong dan thanh dong rieng de tranh chep nham thu muc.
-                story.append(Paragraph("<br/>".join(html.escape(x) for x in paragraph), styles["small"]))
-            else:
-                para(" ".join(paragraph))
-            paragraph.clear()
-
-    for line in lines:
-        if line == "[CODE]":
-            flush_paragraph()
-            in_code = True
-            code = []
-        elif line == "[/CODE]":
-            # Giu nguyen lenh va ky tu backtick de nguoi doc copy duoc.
-            story.append(KeepTogether([Preformatted("\n".join(code), styles["code"])]))
-            in_code = False
-        elif in_code:
-            code.append(line)
-        elif re.match(r"^\d+\. ", line):
-            flush_paragraph()
-            if line.startswith(("3. ", "6. ", "8. ", "9. ")):
-                story.append(PageBreak())
-            para(line, "head")
-        elif not line.strip():
-            flush_paragraph()
-        else:
-            paragraph.append(line.strip())
-    flush_paragraph()
-
     def footer(canvas, doc):
         canvas.setFillColor(colors.HexColor("#53636D"))
         canvas.setFont("PSans", 7)
