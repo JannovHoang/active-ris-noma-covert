@@ -1,4 +1,4 @@
-"""Create the Vietnamese covariance audit report and Windows walkthrough."""
+"""Create the Vietnamese covariance audit results report."""
 from pathlib import Path
 from collections import defaultdict
 import csv,json,html,hashlib,re
@@ -91,7 +91,7 @@ def plot():
 def build():
  # Cac con so deu lay tu summary.json, khong nhap lai bang ket qua bang tay.
  o=DATA['overall'];e=DATA['example_largest_gamma_change'];plot()
- page('Đối chiếu covariance: kết quả và cách chạy')
+ page('Đối chiếu covariance trên nghiệm cố định')
  para('Đã hoàn thành bước kiểm tra phương sai dùng để khớp Gamma trên tập development đã lưu. Phép so sánh chỉ bổ sung hạng hiệp phương sai; toàn bộ allocation, mô hình nhiễu scalar RIS, rate, QoS và outage giữ nguyên.')
  tab(['Nội dung','Kết quả'],[
   ['Phạm vi','16 bố trí; K = 2-5; 64 bank; 512 tình huống; 18.432 lượt nghiệm'],
@@ -103,7 +103,7 @@ def build():
   ['MAE Gamma có covariance',f"{o['mae_with_covariance']:.12f}"],
   ['Chạy PSO / train mới / dùng final test','0 / 0 / không']],[.48,.52])
  para('<b>Kết luận trong phạm vi đã kiểm tra:</b> thêm covariance làm moment đầy đủ về công thức, nhưng tác động đến DEP Gamma ở cấu hình hiện tại rất nhỏ. Không có bằng chứng từ phép đối chiếu này để yêu cầu tạo lại toàn bộ nhãn hoặc train từ đầu. Đây chưa phải so sánh các thuật toán được tối ưu lại bằng Gamma mới.')
- para('Trang 2-3 giải thích cách tính và kiểm tra tái lập; trang 4-6 trình bày kết quả; trang 7-9 hướng dẫn PowerShell; trang 10 nêu cách xử lý tiếp. Các bảng CSV trong gói có đầy đủ từng lượt và từng bank.','small')
+ para('Báo cáo trình bày công thức moment, kiểm tra tái lập, kết quả theo bank/phương pháp và giới hạn kết luận. Các bảng CSV lưu chi tiết từng lượt và từng bank.','small')
 
  page('1. Chính xác phần nào được thay đổi?')
  para('Gọi X và Y là hai độ lợi công suất chưa nhân hệ số khuếch đại ρ². Chúng được sinh thành cặp trên cùng một mẫu fading:')
@@ -162,55 +162,9 @@ def build():
  para('Thứ nhất, kết quả không chứng minh Gamma chính xác: sai khác Gamma-empirical còn chịu việc thay phân phối bằng Gamma và sai số empirical hữu hạn mẫu. Thứ hai, kết quả không chứng minh một lượt PSO mới sẽ đi đúng cùng quỹ đạo hoặc chọn đúng cùng nhãn; phép đối chiếu đang giữ proposal cố định. Các ứng viên gần ngưỡng tìm kiếm có thể nhạy với thay đổi nhỏ.')
  para('Hiện chưa có cơ sở để tạo lại toàn bộ nhãn hoặc huấn luyện lại chỉ vì covariance. Khi phát triển code mới, có thể giữ công thức phương sai đầy đủ và chạy một thí nghiệm PSO nhỏ trên development để kiểm tra tác động tới tìm kiếm. Việc này tách khỏi quyết định thêm trần công suất/gain, vì các trần đó thay đổi bài toán.')
 
- page('6. Chuẩn bị trên máy Windows của bạn')
- para('Lưu ZIP được gửi kèm tại G:\\Research\\covariance_audit.zip, rồi mở PowerShell và giải nén:')
- code(r'''Expand-Archive -LiteralPath "G:\Research\covariance_audit.zip" `
-  -DestinationPath "G:\Research" -Force''')
- para('Sau giải nén cần có G:\\Research\\covariance_audit\\audit_covariance.py. Sau đó khai báo các đường dẫn:')
- code(r'''cd "G:\Research\Active-RIS-NOMA"
-$py = "G:\Research\venvs\ris_noma_5b\Scripts\python.exe"
-$tool = "G:\Research\covariance_audit\audit_covariance.py"
-$dev = "G:\Research\Active-RIS-NOMA\results\step7h_development32"
-$out = "G:\Research\Active-RIS-NOMA\results\covariance_audit"
-Test-Path $py
-Test-Path $tool
-Test-Path "$dev\audit"
-Test-Path "$dev\source_snapshot\step7h\frozen_runtime\ris_noma\dep.py"''')
- para('Bốn Test-Path phải trả True. Những dòng gán biến không in gì là bình thường. Nếu lưu dự án ở nơi khác, chỉ sửa các đường dẫn trên; không thay nội dung các file 7h.')
- para('Kiểm tra thư viện bằng đúng Python đang dùng:')
- code(r'''& $py -c "import sys,numpy,scipy; print(sys.executable); print(numpy.__version__); print(scipy.__version__)"''')
- para('Script audit chỉ cần NumPy và SciPy, không nạp checkpoint hay PyTorch. Nếu thiếu một trong hai thư viện, dùng &amp; $py -m pip install numpy scipy. Nếu đã import được thì không cần nâng cấp môi trường đang có. Các thư viện tạo PDF chỉ cần khi bạn muốn tự dựng lại tài liệu này.','small')
-
- page('7. Chạy kiểm tra, chạy nhanh và chạy đầy đủ')
- para('Bước A: kiểm tra đầu vào, chưa sinh lại bank.','sub')
- code(r'& $py $tool --development $dev --check')
- para('Mong đợi ready = true; 64 nhóm bank; 16 bố trí; K gồm 2,3,4,5; 18.432 lượt; 100.000 mẫu/bank. Nếu khác, kiểm tra đúng thư mục development đã lưu, không sửa số liệu để ép khớp.')
- para('Bước B: chạy nhanh một nhóm đầu tiên cho mỗi K.','sub')
- code(r'& $py $tool --development $dev --output $out --quick')
- para('Sẽ có các dòng [1/4] đến [4/4], rồi completed = true. Phạm vi là 4 bank, 32 tình huống, 1.152 lượt. Đây là kiểm tra nhanh để phát hiện lỗi đường dẫn/môi trường, không phải kết quả toàn bộ development.')
- para('Bước C: chạy đủ toàn bộ development.','sub')
- code(r'& $py $tool --development $dev --output $out --full')
- para('Theo dõi [1/64] đến [64/64]. Các nhóm đã tính ở bước quick được tái sử dụng từ cache nếu input và thư viện vẫn giống nhau. Các dòng cached là bình thường. Cuối lượt phải có completed = true, mode = full, groups = 64, cases = 512, rows = 18432.')
- para('Có thể chạy lại đúng lệnh --full nếu bị ngắt: các nhóm đã hoàn thành được đọc lại, chỉ nhóm đang làm dở cần tính lại. Không sửa cache bằng tay. Nếu đổi dữ liệu hoặc thư viện, hãy chọn output mới. Mỗi lần chạy đầy đủ kiểm tra nội dung file nguồn trước và sau.')
- para(f"Lượt full trong môi trường phân tích dùng khoảng {DATA['seconds']:.1f} giây, có dùng lại 4 nhóm quick. Đây không phải cam kết thời gian trên laptop và không phải số đo tốc độ PSO. Script dùng lần lượt từng bank để hạn chế bộ nhớ.",'small')
-
- page('8. Đọc kết quả và xử lý lỗi')
- code(r'''notepad "$out\summary.json"
-Import-Csv "$out\by_method_budget.csv" |
-  Format-Table method,budget,mae_old,mae_with_covariance,full_decision_changes -AutoSize''')
- tab(['File / trường','Cách đọc'],[
-  ['summary.json','Tổng hợp phạm vi, độ lệch Gamma, số lượt đổi kết luận, kiểm tra tái lập.'],
-  ['comparison_rows.csv','Mỗi lượt allocation: Gamma cũ/mới, empirical, cận dưới, variance và các cờ đạt.'],
-  ['bank_moments.csv','Moment cặp X,Y, covariance, correlation và entropy từng bank.'],
-  ['by_method_budget.csv','So sánh tách theo phương pháp và ngân sách, tránh gộp nhầm.'],
-  ['by_case.csv','Tóm tắt theo mỗi tình huống, không coi mỗi seed là bố trí mới.'],
-  ['full_decision_changes','Đổi kết luận khi chỉ thay Gamma; các kiểm tra còn lại giữ nguyên.']],[.34,.66])
- para('Nếu báo thiếu frozen_runtime, kiểm tra bộ development có source_snapshot. Chỉ dùng --runtime để chỉ tới đúng bản snapshot nếu nó nằm ở chỗ khác; không thay bằng source đang phát triển. Nếu receipt, Gamma cũ hoặc empirical tham chiếu không khớp, giữ thông báo lỗi và phiên bản thư viện; không bỏ kiểm tra hoặc tự tăng dung sai để chạy qua.')
- para('Các kết quả đóng gói nằm trong results/ cạnh script. Lệnh trên tạo một thư mục output riêng trong dự án trên máy bạn. Không chép đè results/ của gói vào development32/test40 gốc. Gói không chứa lại toàn bộ dữ liệu, source snapshot hoặc model weight, vì chúng đã có trong dự án.')
-
- page('9. Việc tiếp theo sau phép đối chiếu này')
- para('Kết luận có thể trình bày với giảng viên','sub')
- para('“Em đã đối chiếu phương sai Gamma có và không có covariance trên cùng các nghiệm development. Công thức đầy đủ tái lập đúng phương sai của tổng mẫu. Trong cấu hình đã khảo sát, DEP Gamma đổi tối đa khoảng 2,02 nhân 10 mũ -7, không lượt nào đổi kết luận kiểm định. Vì thế chưa cần tạo lại toàn bộ nhãn hay train từ đầu chỉ vì phần covariance này. Em sẽ kiểm tra tiếp tác động tới một lượt tìm kiếm PSO, vì thí nghiệm vừa rồi giữ nghiệm cố định.”')
+ page('6. Kết luận và giới hạn')
+ para('Diễn giải kết quả','sub')
+ para('Phương sai Gamma có và không có covariance được đối chiếu trên cùng các nghiệm development. Công thức đầy đủ tái lập phương sai của tổng mẫu. Trong cấu hình đã khảo sát, thay đổi DEP Gamma lớn nhất khoảng 2,02 nhân 10 mũ -7 và không lượt nào đổi kết luận kiểm định. Phép đối chiếu cố định chưa xác định tác động tới quỹ đạo tìm kiếm PSO.')
  para('Trình tự triển khai','sub')
  para('Giữ bộ benchmark cũ làm mốc. Trong phiên bản nghiên cứu mới, bổ sung covariance bằng các moment cặp được cache một lần mỗi bank; không cần tính covariance lại cho từng particle. Chạy pilot PSO cũ/mới trên development với cùng bank và ngân sách để xem tác động tới tìm kiếm. Tích hợp cận m_b theo QoS như một thay đổi riêng có cơ sở toán học. Chỉ sau khi chốt có thay điều kiện công suất/gain hay không mới quyết định cập nhật nhãn và huấn luyện.')
  para('Giới hạn kết luận','sub')
@@ -219,7 +173,7 @@ Import-Csv "$out\by_method_budget.csv" |
  para('[1] step7h_development32: audit/*.json, metadata bank_entropy, inputs và source_snapshot. Các hàm nguồn: channels.build_bank, continuous_data.geometry_from, dep.fit_gamma, dep.minimize_gamma_dep, dep.minimize_empirical_dep. Tất cả dữ liệu đọc đều giữ nguyên.','small')
  para('[2] Tài liệu chính thức NumPy: <link href="https://numpy.org/doc/stable/reference/generated/numpy.cov.html" color="#245A7A">numpy.cov</link> và <link href="https://numpy.org/doc/stable/reference/generated/numpy.var.html" color="#245A7A">numpy.var</link>. Quy ước ddof được giữ nhất quán với cấu hình gốc.','small')
  # Dung trang A4 va le co dinh; chi ghi PDF vao output/pdf trong goi cong cu.
- doc=SimpleDocTemplate(str(OUT/'covariance_report.pdf'),pagesize=(210*mm,297*mm),leftMargin=18*mm,rightMargin=18*mm,topMargin=18*mm,bottomMargin=18*mm,title='Đối chiếu covariance và hướng dẫn chạy Active RIS NOMA',author='Hoàng Trường Giang')
+ doc=SimpleDocTemplate(str(OUT/'covariance_report.pdf'),pagesize=(210*mm,297*mm),leftMargin=18*mm,rightMargin=18*mm,topMargin=18*mm,bottomMargin=18*mm,title='Đối chiếu covariance trên nghiệm cố định',author='Hoàng Trường Giang')
  doc.build(story,onFirstPage=footer,onLaterPages=footer)
  print(OUT/'covariance_report.pdf')
 

@@ -3,7 +3,6 @@ import argparse
 import html
 import json
 from pathlib import Path
-import re
 
 import matplotlib
 from reportlab.lib import colors
@@ -56,7 +55,7 @@ def build(results, output):
         story.extend([block, Spacer(1, 3 * mm)])
 
     para("PSO với cận công suất Bob", "title")
-    para("Kết quả pilot development và hướng dẫn thực hiện trong dự án Active RIS - NOMA")
+    para("Kết quả thí nghiệm cận công suất Bob trên tập development")
     para("Mục đích là đo tác động của cận trên m_b theo QoS khi thật sự chạy lại PSO. Cả ba phương án dùng Gamma có covariance và cùng bộ chấm. Miền cũ được so với cận theo QoS gốc 0.20 và cận theo mức tìm kiếm 0.21; yêu cầu kiểm định gốc vẫn là 0.20.")
     table(["Nội dung", "Kết quả"], [
         ["Dữ liệu", "4 bố trí mới 8100-8103; K=2..6; 20 case"],
@@ -75,7 +74,7 @@ def build(results, output):
         for r in sorted(data["by_domain_budget"], key=lambda r: (r["budget"], list(LABELS).index(r["variant"])))
     ], [.27, .09, .15, .245, .245])
     env = data["preflight"]
-    para(f"Rate có đơn vị bit/s/Hz. Nguồn: {results.name}/summary.json. Môi trường: Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}. Khi đọc bản đi kèm ZIP, đây là lượt tham chiếu đã chạy; không phải xác nhận lượt chạy trên máy Windows của bạn.", "small")
+    para(f"Rate có đơn vị bit/s/Hz. Nguồn: {results.name}/summary.json. Môi trường: Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}. Báo cáo tổng hợp lượt tham chiếu từ summary.json được chỉ định.", "small")
     story.append(PageBreak())
 
     para("Công thức cận và ý nghĩa", "title")
@@ -120,43 +119,6 @@ def build(results, output):
     para("Đề xuất sau pilot", "head")
     para("Giữ bộ kết quả gốc làm mốc. Dùng kết quả này để quyết định có đưa cận vào phương pháp chính hay chỉ ghi là cận cần hỗ trợ giải thích. Nếu đổi thiết kế chính, áp dụng công bằng cho baseline và mạng; rà soát lại nhãn, head và kế hoạch train/fine-tune. Chưa cần train lại toàn bộ chỉ để thực hiện pilot.")
     para("Giới hạn công suất Alice/RIS và gain RIS là thay đổi riêng, cần căn cứ giả định phần cứng và link budget. Không chọn các mức tùy ý chỉ để làm s bớt lệch. s vẫn ở [0.05,0.95] trong phép thử hiện tại.")
-    story.append(PageBreak())
-
-    para("Hướng dẫn từng bước trên Windows", "title")
-    guide = (HERE / "huong_dan.txt").read_text(encoding="utf-8-sig")
-    # Hai muc dau da duoc giai thich trong bao cao; phan sau giu nguyen lenh.
-    lines = guide[guide.index("3. KIỂM TRA DỰ ÁN"):].splitlines()
-    paragraph, code, in_code = [], [], False
-
-    def flush():
-        if paragraph:
-            # Giu moi duong dan tren mot dong de tranh nham vi tri folder.
-            if any(re.match(r"^[A-Z]:\\", x) for x in paragraph):
-                story.append(Paragraph("<br/>".join(html.escape(x) for x in paragraph), styles["small"]))
-            else:
-                para(" ".join(paragraph))
-            paragraph.clear()
-
-    for line in lines:
-        if line == "[CODE]":
-            flush()
-            in_code, code = True, []
-        elif line == "[/CODE]":
-            story.append(KeepTogether([Preformatted("\n".join(code), styles["code"])]))
-            in_code = False
-        elif in_code:
-            code.append(line)
-        elif re.match(r"^\d+\. ", line):
-            flush()
-            if line.startswith(("5. ", "7. ", "9. ", "10. ")):
-                story.append(PageBreak())
-            para(line, "head")
-        elif not line.strip():
-            flush()
-        else:
-            paragraph.append(line.strip())
-    flush()
-
     def footer(canvas, doc):
         canvas.setFillColor(colors.HexColor("#53636D"))
         canvas.setFont("PSans", 7)
