@@ -1,0 +1,394 @@
+{
+  "completed": true,
+  "unit_checks": {
+    "tests_run": 8,
+    "successful": true,
+    "log": "test_alice_nonbinding_control_and_empty_domain (physics_update.tests.test_core.CoreChecks.test_alice_nonbinding_control_and_empty_domain) ... ok\ntest_covariance_matches_direct_variance (physics_update.tests.test_core.CoreChecks.test_covariance_matches_direct_variance) ... ok\ntest_decoder_user_id_roundtrips (physics_update.tests.test_core.CoreChecks.test_decoder_user_id_roundtrips) ... ok\ntest_nominal_budget_and_gain_squared (physics_update.tests.test_core.CoreChecks.test_nominal_budget_and_gain_squared) ... ok\ntest_qos_bound_and_retained_design_cap (physics_update.tests.test_core.CoreChecks.test_qos_bound_and_retained_design_cap) ... ok\ntest_rf_interval_against_direct_grid (physics_update.tests.test_core.CoreChecks.test_rf_interval_against_direct_grid) ... ok\ntest_singleton_and_invalid_inputs (physics_update.tests.test_core.CoreChecks.test_singleton_and_invalid_inputs) ... ok\ntest_zero_covariance_and_degenerate_moments (physics_update.tests.test_core.CoreChecks.test_zero_covariance_and_degenerate_moments) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.079s\n\nOK\n"
+  },
+  "integration": {
+    "saved_development_rows": 24,
+    "independent_audits": 24,
+    "audit_identity_guards_checked": true,
+    "diagnostic_objective_calls": 26,
+    "audit_flags_match_saved_rf_results": true,
+    "search_margins_applied_once": true,
+    "direct_covariance_variance_matches": true,
+    "max_errors": {
+      "dep_gamma": 3.774758283725532e-15,
+      "dep_empirical": 0.0,
+      "bob_rate": 0.0,
+      "covariance_variance_relative": 6.661338147750939e-16
+    },
+    "rows": [
+      {
+        "id": "validation_l008300_k2_s101_b150_base",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7871949649016294,
+        "dep_empirical": 0.78472,
+        "bob_rate": 5.522883827840332,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s101_b150_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.787194908779157,
+        "dep_empirical": 0.78472,
+        "bob_rate": 5.52288946394904,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s101_b1800_base",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7870052470871094,
+        "dep_empirical": 0.78455,
+        "bob_rate": 5.523830175259102,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s101_b1800_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7870052428316965,
+        "dep_empirical": 0.78455,
+        "bob_rate": 5.523835020724576,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s202_b150_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.787617887640466,
+        "dep_empirical": 0.78521,
+        "bob_rate": 5.5207705532561215,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s202_b150_base",
+        "passed": false,
+        "passed_communication": true,
+        "passed_rf": false,
+        "dep_gamma": 0.7876187262789573,
+        "dep_empirical": 0.78522,
+        "bob_rate": 5.520680614016878,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": false,
+          "gain": false
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s202_b1800_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7870052539122658,
+        "dep_empirical": 0.78455,
+        "bob_rate": 5.523828617240882,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s202_b1800_base",
+        "passed": false,
+        "passed_communication": true,
+        "passed_rf": false,
+        "dep_gamma": 0.7870052321946348,
+        "dep_empirical": 0.78455,
+        "bob_rate": 5.523782526988822,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": false,
+          "gain": false
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s303_b150_base",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7872368942571919,
+        "dep_empirical": 0.78476,
+        "bob_rate": 5.522679245573317,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s303_b150_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7872368696797807,
+        "dep_empirical": 0.78476,
+        "bob_rate": 5.522681373244644,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s303_b1800_base",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7870052569837682,
+        "dep_empirical": 0.78455,
+        "bob_rate": 5.523836436907731,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008300_k2_s303_b1800_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.7870052481671062,
+        "dep_empirical": 0.78455,
+        "bob_rate": 5.523836639744479,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s101_b150_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.9794282092893449,
+        "dep_empirical": 0.97823,
+        "bob_rate": 2.7140068701062363,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s101_b150_base",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.9794282093242601,
+        "dep_empirical": 0.97823,
+        "bob_rate": 2.7140072266561295,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s101_b1800_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.9792624485373533,
+        "dep_empirical": 0.97808,
+        "bob_rate": 2.723549586861144,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s101_b1800_base",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.9792624486313338,
+        "dep_empirical": 0.97808,
+        "bob_rate": 2.7235501633540187,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s202_b150_base",
+        "passed": false,
+        "passed_communication": false,
+        "passed_rf": false,
+        "dep_gamma": 0.9614268360100164,
+        "dep_empirical": 0.95962,
+        "bob_rate": 3.482424464522089,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": false,
+          "gain": false
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s202_b150_rf_limited",
+        "passed": false,
+        "passed_communication": false,
+        "passed_rf": true,
+        "dep_gamma": 0.9614268202910785,
+        "dep_empirical": 0.95962,
+        "bob_rate": 3.4824345979215483,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s202_b1800_base",
+        "passed": false,
+        "passed_communication": true,
+        "passed_rf": false,
+        "dep_gamma": 0.9792624464282325,
+        "dep_empirical": 0.97808,
+        "bob_rate": 2.723547043407771,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": false,
+          "gain": false
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s202_b1800_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.979262445807233,
+        "dep_empirical": 0.97808,
+        "bob_rate": 2.723550586923198,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s303_b150_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.9808443685799721,
+        "dep_empirical": 0.97967,
+        "bob_rate": 2.629612780575477,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s303_b150_base",
+        "passed": false,
+        "passed_communication": true,
+        "passed_rf": false,
+        "dep_gamma": 0.9808444022760971,
+        "dep_empirical": 0.97968,
+        "bob_rate": 2.629569854488041,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": false,
+          "gain": false
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s303_b1800_rf_limited",
+        "passed": true,
+        "passed_communication": true,
+        "passed_rf": true,
+        "dep_gamma": 0.9792624657999751,
+        "dep_empirical": 0.97808,
+        "bob_rate": 2.723549392367455,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": true,
+          "gain": true
+        }
+      },
+      {
+        "id": "validation_l008305_k6_s303_b1800_base",
+        "passed": false,
+        "passed_communication": true,
+        "passed_rf": false,
+        "dep_gamma": 0.9792624464488093,
+        "dep_empirical": 0.97807,
+        "bob_rate": 2.7235067592892737,
+        "rf_checks": {
+          "alice_rf": true,
+          "ris_rf": false,
+          "gain": false
+        }
+      }
+    ],
+    "neural": {
+      "models": {
+        "gnn": {
+          "parameters": 24387,
+          "message_or_pointwise_layers": 2,
+          "legacy_weight_forward_max_abs_error": 2.627671819022126e-08,
+          "padding_invariant": true,
+          "public_permutation_equivariant": true,
+          "gradient_finite_nonzero": true,
+          "weights_unchanged_after_backward": true,
+          "optimizer_steps": 0
+        },
+        "mlp": {
+          "parameters": 24291,
+          "message_or_pointwise_layers": 2,
+          "legacy_weight_forward_max_abs_error": 2.807417875949625e-08,
+          "padding_invariant": true,
+          "public_permutation_equivariant": true,
+          "gradient_finite_nonzero": true,
+          "weights_unchanged_after_backward": true,
+          "optimizer_steps": 0
+        }
+      },
+      "extreme_logit_rf_boundaries": true,
+      "normalizer_check_is_diagnostic_only": true,
+      "validation_fit_rejected": true,
+      "optimizer_steps": 0,
+      "torch_version": "2.15.0+cpu"
+    }
+  },
+  "authenticated_baseline_files": 77,
+  "original_files_verified_unchanged": 1720,
+  "protected_inventory_sha256": "94cfce2a72c12dbe6166b078eb5282082e8f16fae65151a72e79baaa529c6156",
+  "final_test_used": false
+}
