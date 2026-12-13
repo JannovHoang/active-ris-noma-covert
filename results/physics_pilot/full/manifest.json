@@ -1,0 +1,128 @@
+{
+  "schema": "integrated_physics_pilot_v1",
+  "plan": {
+    "schema": "integrated_physics_pilot_v1",
+    "mode": "full",
+    "cases": [
+      {
+        "layout_id": 8400,
+        "power_dbm": 30.0,
+        "xi": 0.75
+      },
+      {
+        "layout_id": 8401,
+        "power_dbm": 30.0,
+        "xi": 0.95
+      },
+      {
+        "layout_id": 8402,
+        "power_dbm": 40.0,
+        "xi": 0.75
+      },
+      {
+        "layout_id": 8403,
+        "power_dbm": 40.0,
+        "xi": 0.95
+      }
+    ],
+    "public_counts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seed_pairs": [
+      {
+        "model_seed": 7,
+        "pso_seed": 101
+      },
+      {
+        "model_seed": 17,
+        "pso_seed": 202
+      },
+      {
+        "model_seed": 27,
+        "pso_seed": 303
+      }
+    ],
+    "search_samples": 10000,
+    "selection_samples": 100000,
+    "audit_samples": 100000,
+    "short_budget": 150,
+    "full_budget": 1800,
+    "alpha_total": 0.05,
+    "streams": {
+      "search": 12001,
+      "selection": 12002,
+      "audit": 12003,
+      "pso": 12004,
+      "initial": 12005
+    },
+    "methods": [
+      "full_pso",
+      "random_short_pso",
+      "mlp_direct",
+      "gnn_direct",
+      "mlp_short_pso",
+      "gnn_short_pso"
+    ],
+    "primary_selection": "Among full_pso seed proposals passing independent selection, highest selection Bob rate, then smaller PSO seed; select before audit.",
+    "legacy_policy": "Archived checkpoint and original feature bounds/train normalizer; inherited per-checkpoint delta; explicit mb/s clipping and proportional public rescale before direct use or PSO warm start.",
+    "control_policy": "Also freeze the six unprojected calibrated archived proposals per group. Controls are diagnostics, not primary methods.",
+    "case_design": "One fixed power/DEP corner per fresh layout, all K=2..6. Integration coverage only; power/DEP effects cannot be separated from layout here.",
+    "statistical_policy": "Family J=24 per group; alpha split equally across 20 groups and two independent roles. Search pool is frozen before selection/audit; no repair after either role.",
+    "scope": "Development integration pilot only. No production label dataset, training, checkpoint selection, hyperparameter tuning, or final-test data."
+  },
+  "counts": {
+    "bank_groups": 20,
+    "primary_proposals": 360,
+    "diagnostic_proposals": 120,
+    "proposal_family_per_group": 24,
+    "planned_pso_runs": 240,
+    "planned_objective_evaluations": 135000,
+    "alpha_per_group_and_role": 0.00125
+  },
+  "core_source_commit": "9a1e6e779f009c00ffd662da465d5354703fd630",
+  "core_manifest_sha256": "5aa7f6ba42a5a9530376699e88f9a999465f92d63e87bee94e2673ffbcfdb0e7",
+  "pilot_package_hashes": {
+    ".gitattributes": "3fa733f0f855f4bad417dd48ee718d54593ad6549c1afbf58742cd4495c8ec49",
+    ".gitignore": "ed484d3bc79d12d8a1431113922675a0eaa8ee55d48e7d303a837a5f68978bd0",
+    "__init__.py": "eb05c9a4d980d004254dd78bfd5e59635d1ffcc0e0e7d0bcabbfb9b9daf905e6",
+    "analysis.py": "a594c7e9b8dd7db4146af05fd2cdb944ecc8f191da54023f5f57f3bf96785d96",
+    "cli.py": "5f7215ade137f7a33f67c56e5919b868255ac5da3aa8586a35ea5426efb94fea",
+    "core_manifest.json": "148a9d2ad2ede632c86835a0726b8f258c89155bec3a96da714e901501c2586b",
+    "pipeline.py": "4d869d011c9cecba412489c102cf32929df9ed53305e4c95f3170f0b0f6218c0",
+    "plan.json": "b4df7a61b5b4e5ff66a3343c23215a99f26277399b8656892f9ad772735174e2",
+    "proposals.py": "d060aa8d54aaff6162aefeaaa906b63cbcdce001b20005b79c6728b871030c28",
+    "README.md": "f69f9f8d09b523ca48c5a81bf13c940fbb9138a4a4b9c50559bf289ad9a660f8",
+    "run_step2.py": "e59b3439652b361d442dd0ec671ba3407b9d72f9009645428a70be1fb26bc670",
+    "setup.py": "e00d3c7451802d75f6d5d9b861d1992ca3a67149a9cd1747e7b6e6b9c861aeb3",
+    "storage.py": "4a2d502c60b25f3ba03522ffec92dcdce4ab87e0129817fc555c145dd35a3e1f",
+    "tests/__init__.py": "72b6b925d4f6468f157605c33c1e8171ab3ddc21e26e8071c77a286dfbef6502",
+    "tests/test_protocol.py": "0754cd86fc2ce207bb21190956a0eed0f108fc4e7b36f977b2af6a19f7f77e91"
+  },
+  "pso_settings_inherited": {
+    "swarm_size": 30,
+    "sweeps": 30,
+    "inertia_start": 0.9,
+    "inertia_end": 0.4,
+    "cognitive": 1.5,
+    "social": 1.5,
+    "velocity_max": 0.25,
+    "initial_velocity_scale": 0.1
+  },
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu"
+  },
+  "final_test_used": false,
+  "new_training_runs": 0,
+  "optimizer_steps": 0,
+  "protected_inventory_sha256": "188fcef1688506775946f347c1b6b3904f501db4bdc275b78b42f71cf613755b",
+  "protected_file_count": 10825,
+  "manifest_sha256": "e6b90b59ffc7a672b46489ebc5879130ee0851f4389bb401c073a6e11a3146fd"
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "integrated_physics_pilot_v1",
+  "mode": "full",
+  "cases": [
+    {
+      "layout_id": 8400,
+      "power_dbm": 30.0,
+      "xi": 0.75
+    },
+    {
+      "layout_id": 8401,
+      "power_dbm": 30.0,
+      "xi": 0.95
+    },
+    {
+      "layout_id": 8402,
+      "power_dbm": 40.0,
+      "xi": 0.75
+    },
+    {
+      "layout_id": 8403,
+      "power_dbm": 40.0,
+      "xi": 0.95
+    }
+  ],
+  "public_counts": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "seed_pairs": [
+    {
+      "model_seed": 7,
+      "pso_seed": 101
+    },
+    {
+      "model_seed": 17,
+      "pso_seed": 202
+    },
+    {
+      "model_seed": 27,
+      "pso_seed": 303
+    }
+  ],
+  "search_samples": 10000,
+  "selection_samples": 100000,
+  "audit_samples": 100000,
+  "short_budget": 150,
+  "full_budget": 1800,
+  "alpha_total": 0.05,
+  "streams": {
+    "search": 12001,
+    "selection": 12002,
+    "audit": 12003,
+    "pso": 12004,
+    "initial": 12005
+  },
+  "methods": [
+    "full_pso",
+    "random_short_pso",
+    "mlp_direct",
+    "gnn_direct",
+    "mlp_short_pso",
+    "gnn_short_pso"
+  ],
+  "primary_selection": "Among full_pso seed proposals passing independent selection, highest selection Bob rate, then smaller PSO seed; select before audit.",
+  "legacy_policy": "Archived checkpoint and original feature bounds/train normalizer; inherited per-checkpoint delta; explicit mb/s clipping and proportional public rescale before direct use or PSO warm start.",
+  "control_policy": "Also freeze the six unprojected calibrated archived proposals per group. Controls are diagnostics, not primary methods.",
+  "case_design": "One fixed power/DEP corner per fresh layout, all K=2..6. Integration coverage only; power/DEP effects cannot be separated from layout here.",
+  "statistical_policy": "Family J=24 per group; alpha split equally across 20 groups and two independent roles. Search pool is frozen before selection/audit; no repair after either role.",
+  "scope": "Development integration pilot only. No production label dataset, training, checkpoint selection, hyperparameter tuning, or final-test data."
+}
