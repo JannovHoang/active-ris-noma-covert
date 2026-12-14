@@ -1,0 +1,145 @@
+{
+  "schema": "integrated_physics_dataset_v1",
+  "plan": {
+    "schema": "integrated_physics_dataset_v1",
+    "mode": "full",
+    "splits": {
+      "train": {
+        "first_layout": 20000,
+        "layouts": 64
+      },
+      "validation": {
+        "first_layout": 21000,
+        "layouts": 16
+      }
+    },
+    "reserved_final": {
+      "first_layout": 22000,
+      "layouts": 40,
+      "public_counts": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "generated": false
+    },
+    "public_counts": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "cases_per_layout_K": 8,
+    "power_dbm_range": [
+      30.0,
+      40.0
+    ],
+    "dep_range": [
+      0.75,
+      0.95
+    ],
+    "parameter_seed": 9173,
+    "pso_seeds": [
+      101,
+      202,
+      303
+    ],
+    "pso_budget": 1800,
+    "search_samples": 10000,
+    "selection_samples": 100000,
+    "audit_samples": 100000,
+    "alpha_total": 0.05,
+    "streams": {
+      "search": 13001,
+      "selection": 13002,
+      "audit": 13003,
+      "pso": 13004,
+      "initial": 13005,
+      "parameters": 13006
+    },
+    "case_policy": "Eight randomized Latin-hypercube power/DEP pairs per layout; identical pairs across K. Different layouts and splits have different deterministic RNG keys.",
+    "bank_policy": "One paired fading bank per layout/K/role, shared across its eight cases; independent search, selection and audit roles. Public SIC order is fixed from search.",
+    "selection_policy": "Within each case, among search-feasible candidates passing independent selection, maximize selection Bob rate; ties use smaller PSO seed and ID. Freeze every choice before any audit.",
+    "audit_policy": "Audit only selected labels. Retain every selection-chosen label in the learning index even when audit fails. Missing selection labels remain null. Never use audit to repair, filter, rerun or relabel.",
+    "normalization_policy": "Fit once on all search-input graphs in the train split, including cases without a selected label; never use validation/audit or reserved test inputs.",
+    "statistical_policy": "Split alpha_total equally across all layout/K groups and two assessment roles. Selection family size is cases*PSO seeds; audit family size is the planned number of cases, even if fewer labels exist.",
+    "scope": "Production train/validation label generation under the updated simulator. No neural training, weight loading, optimizer steps, final-test generation or claim of global PSO optimality."
+  },
+  "counts": {
+    "train_layouts": 64,
+    "validation_layouts": 16,
+    "bank_groups": 320,
+    "scenarios": 2560,
+    "maximum_train_labels": 2048,
+    "maximum_validation_labels": 512,
+    "planned_pso_runs": 7680,
+    "planned_objective_evaluations": 13824000,
+    "selection_family_size": 24,
+    "audit_family_size": 8,
+    "alpha_per_group_and_role": 7.8125e-05,
+    "reserved_test_layouts": 40
+  },
+  "source_commit": "5667a93a2ec6a8d306492bc2f6fa0b7dab26c7d1",
+  "source_manifest_sha256": "7c8d60c72071eccac074f8137d35f08ef39483d5fd910ca490a808151d80fcd8",
+  "package_hashes": {
+    ".gitattributes": "4d0b96d49d1e4403f5b4e2eb2dd6e8f20ddc283a8bda1148da92e6355a1ea2b5",
+    ".gitignore": "02458b6df4d2b67dfe68e00ab11a7acfb061039570ec29f8e252d0f4a0d24fc9",
+    "__init__.py": "2f9c046e1cf3ebbd78dcb2a5ab7e727e84eb7510995c256d01bddec79e20ee47",
+    "cli.py": "6a200f27e641013641eab01d05292e8294a6fd92890c1d9cce85fde250ffedfa",
+    "design.py": "44aceb4835b8b44c83229c02c3e0cce2a91408f60fefd858a05da975cfb0ff3c",
+    "engine.py": "7d918f1013ab9d284b045a7fce2c5b31cd7b913d6ca736f39b23798deb29be8c",
+    "export.py": "68d9cb2e75d2e3ad04345304f7eae41a859396ab3974f7ee93d352e78e46fed0",
+    "physics.py": "85d8e0b65ad32d58e57562159d64d5804d67d3d64d6712cafc6668bfbdb64b32",
+    "plan.json": "f9f23f14f0b7f62d1c704cbbbe38ecfd976627b6b61ff9bfc629777e4a4efd80",
+    "README.md": "8fe499a63da64025274456eded2cf801010d83f14f4967832359dea61b7eace1",
+    "replay.py": "067a036339093038cc0ec673a644f457065eb3e6be9d7d7ef3f5c1b413f2142f",
+    "run_step3.py": "cea2356ce034dc2a8f8d76ecb93e25eabb1b3daea48e4557001c6e987a4ac0a9",
+    "source_manifest.json": "58aeb5662e3e7d737d1e32ab02a18e66cf4cbab49a3b77a7844e01d67658abb8",
+    "storage.py": "ecbb5bf9cd1f1ce20b62aa3596300f4047241266547bc166a9ee2081836d9d92",
+    "tests/__init__.py": "c02e4158cffbc2cef705a8379f585a61e49a1d6677b826b43372b22324b87845",
+    "tests/test_protocol.py": "7d9724a58c57c2c222aef152c7795ee2a294f6c24198428de9c005fd30e23df0",
+    "verify.py": "5596c912ae9e533fdeb39e8cac0d208a049a5e09d0ceef3fb23de1b787c45ea4"
+  },
+  "profile": {
+    "schema": "physics_update_v1",
+    "profile_id": "research_mean_rf_10w_1w_gain30db",
+    "alice_mean_rf_max_w": 10.0,
+    "ris_mean_rf_max_w": 1.0,
+    "element_power_gain_max": 1000.0,
+    "covariance": "full_paired",
+    "mb_bound_requirement": "original_public_mean_qos",
+    "retain_design_intervals": true,
+    "dep_search_margin": 0.03,
+    "qos_search_margin": 0.01,
+    "rf_numerical_rtol": 1e-12,
+    "physical_gradient": false,
+    "status": "Research profile; mean H1 RF and per-element rho-squared limits, not measured peak/DC hardware limits."
+  },
+  "pso_settings_inherited": {
+    "swarm_size": 30,
+    "sweeps": 30,
+    "inertia_start": 0.9,
+    "inertia_end": 0.4,
+    "cognitive": 1.5,
+    "social": 1.5,
+    "velocity_max": 0.25,
+    "initial_velocity_scale": 0.1
+  },
+  "protected_inventory_sha256": "4f8ef8f68937c821b75ed7c57ada5b572f83485eada99596cffbe85ca2112ac8",
+  "protected_file_count": 10992,
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu"
+  },
+  "new_training_runs": 0,
+  "optimizer_steps": 0,
+  "old_neural_weights_loaded": false,
+  "final_test_used": false,
+  "reserved_test_generated": false,
+  "manifest_sha256": "e8938e61468c181ffcfb24a0088fc903d50e47cdb93769a45f17400e84e84587"
+}

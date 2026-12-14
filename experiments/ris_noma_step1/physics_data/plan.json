@@ -1,0 +1,28 @@
+{
+  "schema": "integrated_physics_dataset_v1",
+  "mode": "full",
+  "splits": {
+    "train": {"first_layout": 20000, "layouts": 64},
+    "validation": {"first_layout": 21000, "layouts": 16}
+  },
+  "reserved_final": {"first_layout": 22000, "layouts": 40, "public_counts": [2, 3, 4, 5, 6], "generated": false},
+  "public_counts": [2, 3, 4, 5],
+  "cases_per_layout_K": 8,
+  "power_dbm_range": [30.0, 40.0],
+  "dep_range": [0.75, 0.95],
+  "parameter_seed": 9173,
+  "pso_seeds": [101, 202, 303],
+  "pso_budget": 1800,
+  "search_samples": 10000,
+  "selection_samples": 100000,
+  "audit_samples": 100000,
+  "alpha_total": 0.05,
+  "streams": {"search": 13001, "selection": 13002, "audit": 13003, "pso": 13004, "initial": 13005, "parameters": 13006},
+  "case_policy": "Eight randomized Latin-hypercube power/DEP pairs per layout; identical pairs across K. Different layouts and splits have different deterministic RNG keys.",
+  "bank_policy": "One paired fading bank per layout/K/role, shared across its eight cases; independent search, selection and audit roles. Public SIC order is fixed from search.",
+  "selection_policy": "Within each case, among search-feasible candidates passing independent selection, maximize selection Bob rate; ties use smaller PSO seed and ID. Freeze every choice before any audit.",
+  "audit_policy": "Audit only selected labels. Retain every selection-chosen label in the learning index even when audit fails. Missing selection labels remain null. Never use audit to repair, filter, rerun or relabel.",
+  "normalization_policy": "Fit once on all search-input graphs in the train split, including cases without a selected label; never use validation/audit or reserved test inputs.",
+  "statistical_policy": "Split alpha_total equally across all layout/K groups and two assessment roles. Selection family size is cases*PSO seeds; audit family size is the planned number of cases, even if fewer labels exist.",
+  "scope": "Production train/validation label generation under the updated simulator. No neural training, weight loading, optimizer steps, final-test generation or claim of global PSO optimality."
+}
