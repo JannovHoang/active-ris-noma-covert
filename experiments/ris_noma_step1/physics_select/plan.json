@@ -1,0 +1,75 @@
+{
+  "schema": "physics_select_v1",
+  "mode": "full",
+  "training_path": "results/physics_train/full",
+  "dataset_path": "datasets/physics_data/full",
+  "training_run_sha256": "4a78a7f433ac93a9015f2dc26a2ff6af80b214b2dc045d5266a02f5e4b805821",
+  "dataset_sha256": "2ffe71d2230b70529221368de1a521f9c1e9033041c2a57567e43135e9beafc2",
+  "architectures": [
+    "gnn",
+    "mlp"
+  ],
+  "model_seeds": [
+    7,
+    17,
+    27
+  ],
+  "checkpoint_names": [
+    "epoch_020",
+    "epoch_050",
+    "epoch_100",
+    "epoch_150",
+    "epoch_200",
+    "best"
+  ],
+  "deltas": [
+    0.0,
+    0.005,
+    0.01
+  ],
+  "selection_samples": 100000,
+  "search_samples": 10000,
+  "budget_samples": 100000,
+  "audit_samples": 100000,
+  "calibration_layouts": [
+    21000,
+    21001,
+    21002,
+    21003
+  ],
+  "pso_seeds": [
+    101,
+    202,
+    303
+  ],
+  "short_budgets": [
+    150,
+    300,
+    450
+  ],
+  "full_budget": 1800,
+  "retention_target": 0.98,
+  "streams": {
+    "selection": 15001,
+    "search": 15002,
+    "budget": 15003,
+    "audit": 15004,
+    "initial": 15005,
+    "pso": 15006
+  },
+  "alpha_roles": {
+    "selection": 0.02,
+    "budget": 0.015,
+    "audit": 0.015
+  },
+  "replay_group_ids": [
+    "validation_l021000_k2",
+    "validation_l021015_k5"
+  ],
+  "ranking": "Maximize joint passes, then gated Bob rate, then smaller validation weighted loss, earlier epoch, smaller seed, smaller delta, stable candidate ID.",
+  "budget_rule": "Choose the smallest common short budget whose GNN and MLP hybrids each match/exceed Full PSO pass count and retain at least 98% of its gated rate on the fixed calibration subset. If none qualifies, freeze the largest budget and explicitly report target_not_met.",
+  "audit_policy": "After freezing model/delta/common budget, audit both direct networks on all validation cases and four PSO methods on the fixed calibration subset. Never reselect or repair from audit outcomes.",
+  "calibration_policy": "Four predeclared validation layouts, all K=2..5 and all eight cases, three PSO seeds. Common random initial swarms and motion RNG for paired full/random/GNN/MLP runs; only warm-start particle 0 differs.",
+  "statistical_policy": "Allocate alpha separately to selection/budget/audit, then across all role groups. Finite family per group includes all eight cases and every planned candidate; reuse the existing DKW/Hoeffding/Clopper-Pearson screen. Audit family uses planned maximum 8*(2+4*3), including smaller non-calibration groups conservatively.",
+  "scope": "Development physical selection and independent fading confirmation on validation layouts, not a new-layout final benchmark. No neural training, no label changes, no reserved-final access."
+}

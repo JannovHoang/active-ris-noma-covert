@@ -1,0 +1,223 @@
+{
+  "manifest_sha256": "37e1e7f13a6e8558075980491705eb6885ec31358e4e60cc52b2ad532b6ede7b",
+  "schema": "physics_selection_protocol_v1",
+  "training_manifest_sha256": "4a78a7f433ac93a9015f2dc26a2ff6af80b214b2dc045d5266a02f5e4b805821",
+  "dataset_sha256": "2ffe71d2230b70529221368de1a521f9c1e9033041c2a57567e43135e9beafc2",
+  "profile": {
+    "schema": "physics_update_v1",
+    "profile_id": "research_mean_rf_10w_1w_gain30db",
+    "alice_mean_rf_max_w": 10.0,
+    "ris_mean_rf_max_w": 1.0,
+    "element_power_gain_max": 1000.0,
+    "covariance": "full_paired",
+    "mb_bound_requirement": "original_public_mean_qos",
+    "retain_design_intervals": true,
+    "dep_search_margin": 0.03,
+    "qos_search_margin": 0.01,
+    "rf_numerical_rtol": 1e-12,
+    "physical_gradient": false,
+    "status": "Research profile; mean H1 RF and per-element rho-squared limits, not measured peak/DC hardware limits."
+  },
+  "normalizer_sha256": "590f9ef7fe9a9d07ea68ca34664af2b7da34ef7ac1ef86471fac85d07d713198",
+  "model_selection_sha256": "c69d79fa2c922a1fd07c1b603d13d2924f0e967bfdb9300522c7e8aad945c713",
+  "selected_models": {
+    "gnn": {
+      "id": "gnn_s7_epoch_150_d0050",
+      "checkpoint_id": "gnn_s7_epoch_150",
+      "delta": 0.005,
+      "kind": "gnn",
+      "seed": 7,
+      "path": "fits/gnn_s7/epoch_150.pt",
+      "sha256": "7bb52ade0c799fbd517960c0e64b778a915b6a58e731d2e59458945453920dd5",
+      "epoch": 150,
+      "state_sha256": "716c3a709342a6d1131e5e8db9d53b9a600e18aee70c3471992fd521a35323ef",
+      "validation_errors": {
+        "weighted_loss": 0.0006772346406374505,
+        "mse": 0.005837127987193226
+      }
+    },
+    "mlp": {
+      "id": "mlp_s7_best_d0050",
+      "checkpoint_id": "mlp_s7_best",
+      "delta": 0.005,
+      "kind": "mlp",
+      "seed": 7,
+      "path": "fits/mlp_s7/best.pt",
+      "sha256": "3d54d0ee01de0fcfbb5fbcf708d8723e633e256cbd1263e9c01692555676e505",
+      "epoch": 175,
+      "state_sha256": "dfd87d3a018c3407d4ec7d7cfa43dca6529e1e8de13cbe95cd5b1b01e474ba5e",
+      "validation_errors": {
+        "weighted_loss": 0.0006744167784689316,
+        "mse": 0.0058294524129837684
+      }
+    }
+  },
+  "search_freeze_sha256": "e55a66aacf586b7738a3b672c975e3f57d0e398f7db266be0b31948f6b2ddc6a",
+  "budget_group_hashes": {
+    "validation_l021000_k2": "ad917bf474da2918bcbac5d5a3af4729df8a12d1e2963bc012034b23e1295ee2",
+    "validation_l021000_k3": "902a185fec0adcb75d7168a8c55f66a19253cc98f131b0e64593025109cb8c5d",
+    "validation_l021000_k4": "ceca08b464b290e0dd8ef631c28880a30b91993f75ebdd3e26c03e6a663c7168",
+    "validation_l021000_k5": "719bb356f8fda44240519ec55670d7f3cbeec0255243d042c7f5619703177759",
+    "validation_l021001_k2": "6051340c7bfdc48d4d2200f57c0df9ef27d480c8dcbc0e953763af50e1751718",
+    "validation_l021001_k3": "adead5c925993a3376e9b381f466cbd5d6152e4f57fa6b731636be7b9ba53c84",
+    "validation_l021001_k4": "9d024364fed7fa0a52385e711da370d120f2c74e01847ebd8b92884a2f5ae45c",
+    "validation_l021001_k5": "35846a13cf800bc758fbad73d37b74c61eae974cc60916535ce6b8bb880cfd80",
+    "validation_l021002_k2": "d804e1dd22311496bdf1b21f0e68dba47987cabfbf5444bf52181427dbd7c57b",
+    "validation_l021002_k3": "136ac2cd118bf79facf930b53bb94b762c48aaa3fcfd75a67dabb71466005516",
+    "validation_l021002_k4": "d641e3ad3e1e7800b44a05ee0bf4bf2c04ba5f8d81c79881ff5700103b302699",
+    "validation_l021002_k5": "e3d1263bb2adb6ea56ed7aac64dd0cc430fc498601f75c11bce325a9f161ebcc",
+    "validation_l021003_k2": "29dd1b1090be88fe56b97d18b9e8343080ac08a1759762eb097a5b96db1ab935",
+    "validation_l021003_k3": "03ffa765fe4bd4fa09815a7120913b5de71b61daf119d5b216ed0fc04126b1a4",
+    "validation_l021003_k4": "e18b6ddaa11354b4c52d28a26bc9d3e4edd56c9c563259ade636f9f4c6fd3174",
+    "validation_l021003_k5": "ea09a134eaa772b8ef18da6ce8e5e909c6afb66ba4593e35c7ed32dcb84535ca"
+  },
+  "budget_selection": {
+    "full_pso_reference": {
+      "rows": 384,
+      "unique_scenarios": 128,
+      "passed": 384,
+      "pass_rate": 1.0,
+      "mean_gated_bob_rate": 4.668122383669658,
+      "mean_rate_passed": 4.668122383669658,
+      "mean_bob_rate_all": 4.668122383669658,
+      "failed_check_counts": {}
+    },
+    "reference_informative": true,
+    "budget_table": [
+      {
+        "budget": 150,
+        "methods": {
+          "random_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.589528778738559,
+            "mean_rate_passed": 4.589528778738559,
+            "mean_bob_rate_all": 4.589528778738559,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9831637651133481,
+            "meets_target": true
+          },
+          "gnn_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.646719631808973,
+            "mean_rate_passed": 4.646719631808973,
+            "mean_bob_rate_all": 4.646719631808973,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9954151262324318,
+            "meets_target": true
+          },
+          "mlp_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.642871102760686,
+            "mean_rate_passed": 4.642871102760686,
+            "mean_bob_rate_all": 4.642871102760686,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9945906986077939,
+            "meets_target": true
+          }
+        },
+        "both_hybrids_meet_target": true
+      },
+      {
+        "budget": 300,
+        "methods": {
+          "random_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.640150170068648,
+            "mean_rate_passed": 4.640150170068648,
+            "mean_bob_rate_all": 4.640150170068648,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9940078234240679,
+            "meets_target": true
+          },
+          "gnn_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.662421488793027,
+            "mean_rate_passed": 4.662421488793027,
+            "mean_bob_rate_all": 4.662421488793027,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9987787606219205,
+            "meets_target": true
+          },
+          "mlp_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.662021983427278,
+            "mean_rate_passed": 4.662021983427278,
+            "mean_bob_rate_all": 4.662021983427278,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9986931790255282,
+            "meets_target": true
+          }
+        },
+        "both_hybrids_meet_target": true
+      },
+      {
+        "budget": 450,
+        "methods": {
+          "random_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.65665521087221,
+            "mean_rate_passed": 4.65665521087221,
+            "mean_bob_rate_all": 4.65665521087221,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9975435149606268,
+            "meets_target": true
+          },
+          "gnn_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.6669060294190645,
+            "mean_rate_passed": 4.6669060294190645,
+            "mean_bob_rate_all": 4.6669060294190645,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9997394339413961,
+            "meets_target": true
+          },
+          "mlp_short_pso": {
+            "rows": 384,
+            "unique_scenarios": 128,
+            "passed": 384,
+            "pass_rate": 1.0,
+            "mean_gated_bob_rate": 4.666093253282118,
+            "mean_rate_passed": 4.666093253282118,
+            "mean_bob_rate_all": 4.666093253282118,
+            "failed_check_counts": {},
+            "gated_rate_retention": 0.9995653219387224,
+            "meets_target": true
+          }
+        },
+        "both_hybrids_meet_target": true
+      }
+    ],
+    "chosen_short_budget": 150,
+    "retention_target_met": true,
+    "fallback_largest_budget": false
+  },
+  "selection_rule": "Maximize joint passes, then gated Bob rate, then smaller validation weighted loss, earlier epoch, smaller seed, smaller delta, stable candidate ID.",
+  "budget_rule": "Choose the smallest common short budget whose GNN and MLP hybrids each match/exceed Full PSO pass count and retain at least 98% of its gated rate on the fixed calibration subset. If none qualifies, freeze the largest budget and explicitly report target_not_met.",
+  "audit_used_for_selection": false,
+  "final_test_used": false,
+  "protocol_sha256": "45ef89a0192f2fa7539970aecc2d402bbcffe4be2ca8a7c9d64d37ae9ad896b4"
+}

@@ -1,0 +1,1834 @@
+{
+  "manifest_sha256": "37e1e7f13a6e8558075980491705eb6885ec31358e4e60cc52b2ad532b6ede7b",
+  "job": {
+    "id": "validation_l021008_k3",
+    "split": "validation",
+    "layout_id": 21008,
+    "n_public": 3,
+    "regime": "fresh_updated_physics_labels"
+  },
+  "bank": {
+    "role": "audit",
+    "entropy": [
+      7,
+      21008,
+      3,
+      15004,
+      0,
+      0
+    ],
+    "samples": 100000,
+    "seconds": 1.652237199999945
+  },
+  "protocol_sha256": "45ef89a0192f2fa7539970aecc2d402bbcffe4be2ca8a7c9d64d37ae9ad896b4",
+  "rows": [
+    {
+      "scenario_id": "validation_l021008_k3_c00",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.4080113747100158,
+        0.192082561470673,
+        0.1731059525980589,
+        0.2268001112212523,
+        0.24372741638200118
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.7805301090748443,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "3444694ea3f96496f86f4d7ee89975cfe42a3e0bc4f372f9076608d807494448",
+      "bob_rate": 5.385448404218134,
+      "dep_gamma": 0.813343455863837,
+      "dep_empirical": 0.80919,
+      "dep_lower": 0.7915480082290447,
+      "public_mean_rate_sic": [
+        0.3668554957044962,
+        0.40589406453709226,
+        0.4998699528771563
+      ],
+      "public_rate_lower_sic": [
+        0.3636491017255875,
+        0.40234655602514624,
+        0.49550126548861806
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 1.0003997197513526,
+      "pa_nominal_w": 0.7565748807070775,
+      "pr_nominal_w": 0.2438248390442752,
+      "rho2": 226.66694695171645,
+      "rho": 15.055462362601704,
+      "alice_mean_rf_w": 0.7641406295141482,
+      "ris_mean_rf_w": 0.24626308018137566,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.03947040087411959,
+          "variance_w2": 0.0016176549918103236,
+          "shape": 0.9630684868225425,
+          "scale_w": 0.04098400208727057,
+          "covariance_term_w2": 2.3791182196080166e-10
+        },
+        "h1": {
+          "mean_w": 0.06667410611581831,
+          "variance_w2": 0.004615929339000981,
+          "shape": 0.9630642282114138,
+          "scale_w": 0.06923121445352022,
+          "covariance_term_w2": 4.0188579948518626e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.385448404218134
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c00",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.40903245716228975,
+        0.19149734361072546,
+        0.17203590135814517,
+        0.22743429786883962,
+        0.24046862750991804
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.7805301090748443,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "3444694ea3f96496f86f4d7ee89975cfe42a3e0bc4f372f9076608d807494448",
+      "bob_rate": 5.38896826812551,
+      "dep_gamma": 0.8127422705053202,
+      "dep_empirical": 0.8086,
+      "dep_lower": 0.7909580082290447,
+      "public_mean_rate_sic": [
+        0.368024121840517,
+        0.4048451147674163,
+        0.4962310079238384
+      ],
+      "public_rate_lower_sic": [
+        0.36480751468756356,
+        0.40130677494016614,
+        0.49189412480200556
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 1.0003997197513526,
+      "pa_nominal_w": 0.7598349721814381,
+      "pr_nominal_w": 0.2405647475699144,
+      "rho2": 222.6767529780323,
+      "rho": 14.922357487275002,
+      "alice_mean_rf_w": 0.7674333219032525,
+      "ris_mean_rf_w": 0.24297038791995745,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.038875487092173124,
+          "variance_w2": 0.00156925863469618,
+          "shape": 0.9630684599969199,
+          "scale_w": 0.040366275822486655,
+          "covariance_term_w2": 2.3020090159291165e-10
+        },
+        "h1": {
+          "mean_w": 0.06578263129808001,
+          "variance_w2": 0.004493318901125019,
+          "shape": 0.963064201700812,
+          "scale_w": 0.0683055513660513,
+          "covariance_term_w2": 3.89532224540678e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.38896826812551
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c01",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.31497797427155927,
+        0.2226840050116945,
+        0.19874713218704657,
+        0.2635908885296997,
+        0.2434602724572273
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8310491328599475,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "fbbc5bc26183929908886b4d347f47602b260b8dc0fc220cc3e3d05db0652a01",
+      "bob_rate": 5.022253835249384,
+      "dep_gamma": 0.8646045552715363,
+      "dep_empirical": 0.86155,
+      "dep_lower": 0.8439080082290448,
+      "public_mean_rate_sic": [
+        0.43627173070215924,
+        0.5111131139411362,
+        0.6884274993296968
+      ],
+      "public_rate_lower_sic": [
+        0.43245872239611727,
+        0.5066460723704872,
+        0.6824109223972811
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 1.3419489593246399,
+      "pa_nominal_w": 1.0152377000637705,
+      "pr_nominal_w": 0.32671125926086947,
+      "rho2": 226.33872286627076,
+      "rho": 15.044557915281883,
+      "alice_mean_rf_w": 1.0253900770644082,
+      "ris_mean_rf_w": 0.32997836461063906,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.06119956655434128,
+          "variance_w2": 0.003889029127098597,
+          "shape": 0.9630647711896894,
+          "scale_w": 0.06354667763284548,
+          "covariance_term_w2": 3.6835311518640887e-10
+        },
+        "h1": {
+          "mean_w": 0.08933946073417856,
+          "variance_w2": 0.00828766354036521,
+          "shape": 0.9630626539554371,
+          "scale_w": 0.09276599021595171,
+          "covariance_term_w2": 5.37724483814529e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.022253835249384
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c01",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.3164628536787715,
+        0.22153685016858762,
+        0.19842275123883363,
+        0.26357754491380714,
+        0.2405727948787148
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8310491328599475,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "fbbc5bc26183929908886b4d347f47602b260b8dc0fc220cc3e3d05db0652a01",
+      "bob_rate": 5.028830782908121,
+      "dep_gamma": 0.8638368475839566,
+      "dep_empirical": 0.86075,
+      "dep_lower": 0.8431080082290447,
+      "public_mean_rate_sic": [
+        0.43624603842956944,
+        0.5079460648027301,
+        0.6850442987499655
+      ],
+      "public_rate_lower_sic": [
+        0.4324332555127171,
+        0.5035067040501713,
+        0.6790572917143707
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 1.3419489593246399,
+      "pa_nominal_w": 1.0191125475953284,
+      "pr_nominal_w": 0.3228364117293114,
+      "rho2": 222.8039379242584,
+      "rho": 14.926618435675858,
+      "alice_mean_rf_w": 1.0293036730712817,
+      "ris_mean_rf_w": 0.32606476871687845,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.06034264499127853,
+          "variance_w2": 0.003780882610498469,
+          "shape": 0.9630647601786859,
+          "scale_w": 0.06265689233617334,
+          "covariance_term_w2": 3.57523297614416e-10
+        },
+        "h1": {
+          "mean_w": 0.08827988044212443,
+          "variance_w2": 0.008092243428340713,
+          "shape": 0.9630626364478734,
+          "scale_w": 0.09166577240264753,
+          "covariance_term_w2": 5.23048819714617e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.028830782908121
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c02",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.19510132030620397,
+        0.2602501966294653,
+        0.23227523958839588,
+        0.3123732434759348,
+        0.21748682568338318
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8898081947625678,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "16bb42849987eded2ad9345efe8d071f544ebd7b0f8acb0bf030a2757c514517",
+      "bob_rate": 4.358253799951084,
+      "dep_gamma": 0.9220231246634752,
+      "dep_empirical": 0.91984,
+      "dep_lower": 0.9021980082290447,
+      "public_mean_rate_sic": [
+        0.5337856064929871,
+        0.6735329354847002,
+        1.09247676842094
+      ],
+      "public_rate_lower_sic": [
+        0.5291204395865139,
+        0.6676464691236779,
+        1.0829289791714298
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 1.880696166598058,
+      "pa_nominal_w": 1.471669527249739,
+      "pr_nominal_w": 0.4090266393483188,
+      "rho2": 195.48079257324545,
+      "rho": 13.981444581059764,
+      "alice_mean_rf_w": 1.4863862225222364,
+      "ris_mean_rf_w": 0.41311689948641667,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.09002687645178702,
+          "variance_w2": 0.00841569755515831,
+          "shape": 0.9630619958172753,
+          "scale_w": 0.09347983498755787,
+          "covariance_term_w2": 4.679872783594068e-10
+        },
+        "h1": {
+          "mean_w": 0.11184866151054242,
+          "variance_w2": 0.012989956137626907,
+          "shape": 0.9630612258545568,
+          "scale_w": 0.11613868205657986,
+          "covariance_term_w2": 5.814238365224317e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 4.358253799951084
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c02",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.19858299650390343,
+        0.2592918934957339,
+        0.23215065050804373,
+        0.3099744594923189,
+        0.21529248757244657
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8898081947625678,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "16bb42849987eded2ad9345efe8d071f544ebd7b0f8acb0bf030a2757c514517",
+      "bob_rate": 4.382538587961703,
+      "dep_gamma": 0.920471717320641,
+      "dep_empirical": 0.91816,
+      "dep_lower": 0.9005180082290447,
+      "public_mean_rate_sic": [
+        0.528833930700924,
+        0.667454719948718,
+        1.0792247463067108
+      ],
+      "public_rate_lower_sic": [
+        0.5242120413561526,
+        0.6616213780299772,
+        1.0697927817117725
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 1.880696166598058,
+      "pa_nominal_w": 1.4757964105231975,
+      "pr_nominal_w": 0.4048997560748603,
+      "rho2": 192.96736294872798,
+      "rho": 13.891269306608665,
+      "alice_mean_rf_w": 1.4905543746284295,
+      "ris_mean_rf_w": 0.40894874746065335,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.08873305705559373,
+          "variance_w2": 0.00817554362966553,
+          "shape": 0.963062001878567,
+          "scale_w": 0.09213639088917364,
+          "covariance_term_w2": 4.5533085288756094e-10
+        },
+        "h1": {
+          "mean_w": 0.11072016193630128,
+          "variance_w2": 0.012729153706082009,
+          "shape": 0.9630612169718268,
+          "scale_w": 0.11496689928438916,
+          "covariance_term_w2": 5.681572151591849e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 4.382538587961703
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c03",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.12044069330488391,
+        0.28433737889161137,
+        0.25371538997355664,
+        0.34150653782994805,
+        0.15514502586100276
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.920827209312604,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "461bb6e565f251cd627ed07f1e1390b4dbe0c1061858c74e78666b2d3e8a850f",
+      "bob_rate": 3.705315074768358,
+      "dep_gamma": 0.9538359250424007,
+      "dep_empirical": 0.95245,
+      "dep_lower": 0.9348080082290448,
+      "public_mean_rate_sic": [
+        0.5953352533305256,
+        0.7991800787950464,
+        1.5582182712512447
+      ],
+      "public_rate_lower_sic": [
+        0.5901322665000988,
+        0.7921956220629374,
+        1.5446001717912448
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 2.756823541761333,
+      "pa_nominal_w": 2.32911608208055,
+      "pr_nominal_w": 0.4277074596807832,
+      "rho2": 129.15723227921853,
+      "rho": 11.364736348865227,
+      "alice_mean_rf_w": 2.3524072429013554,
+      "ris_mean_rf_w": 0.43198453014455956,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.10287058050073414,
+          "variance_w2": 0.010988258979010648,
+          "shape": 0.9630603312837853,
+          "scale_w": 0.10681634074119208,
+          "covariance_term_w2": 3.5331988055307845e-10
+        },
+        "h1": {
+          "mean_w": 0.11695694064044171,
+          "variance_w2": 0.01420360638200003,
+          "shape": 0.9630600564450208,
+          "scale_w": 0.12144303967103484,
+          "covariance_term_w2": 4.0170103125922657e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 3.705315074768358
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c03",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.1205112757088142,
+        0.28438436367161213,
+        0.2544774581823421,
+        0.34062690243723154,
+        0.15360099685575718
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.920827209312604,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "461bb6e565f251cd627ed07f1e1390b4dbe0c1061858c74e78666b2d3e8a850f",
+      "bob_rate": 3.7060955203990407,
+      "dep_gamma": 0.9538070956169783,
+      "dep_empirical": 0.95243,
+      "dep_lower": 0.9347880082290447,
+      "public_mean_rate_sic": [
+        0.5934382735896602,
+        0.7979537158708795,
+        1.560561468927307
+      ],
+      "public_rate_lower_sic": [
+        0.5882518658351086,
+        0.7909799777101648,
+        1.5469228921633813
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 2.756823541761333,
+      "pa_nominal_w": 2.333372697591373,
+      "pr_nominal_w": 0.4234508441699599,
+      "rho2": 127.63857029820396,
+      "rho": 11.297724120290951,
+      "alice_mean_rf_w": 2.3567064245672866,
+      "ris_mean_rf_w": 0.42768534852722523,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.10183862245687371,
+          "variance_w2": 0.010768904844153306,
+          "shape": 0.9630603273037909,
+          "scale_w": 0.10574480078728173,
+          "covariance_term_w2": 3.456627672354688e-10
+        },
+        "h1": {
+          "mean_w": 0.1157929657681796,
+          "variance_w2": 0.013922299946547216,
+          "shape": 0.9630600527835957,
+          "scale_w": 0.12023441885425068,
+          "covariance_term_w2": 3.930269458702292e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 3.7060955203990407
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c04",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.23922718901587264,
+        0.24629873747846934,
+        0.2198234599831027,
+        0.2946506135225553,
+        0.14168469211685203
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8682541678442832,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "5e1a3cde63b82217717c2614cf73cc92c65b2dc9f3720e5852208850591511e8",
+      "bob_rate": 4.639383329080488,
+      "dep_gamma": 0.9018751558193484,
+      "dep_empirical": 0.89913,
+      "dep_lower": 0.8814880082290447,
+      "public_mean_rate_sic": [
+        0.4976103587987031,
+        0.6088807233642659,
+        0.912256380463183
+      ],
+      "public_rate_lower_sic": [
+        0.49326148263158154,
+        0.603559458360592,
+        0.9042838708650434
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 3.2210368353553407,
+      "pa_nominal_w": 2.76466522304098,
+      "pr_nominal_w": 0.45637161231436085,
+      "rho2": 116.10186013686636,
+      "rho": 10.775057314783359,
+      "alice_mean_rf_w": 2.79231187527139,
+      "ris_mean_rf_w": 0.46093532472224497,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.0949408018211192,
+          "variance_w2": 0.009359492975622647,
+          "shape": 0.9630602719521124,
+          "scale_w": 0.09858240920755175,
+          "covariance_term_w2": 2.9312323236793606e-10
+        },
+        "h1": {
+          "mean_w": 0.12479517391537867,
+          "variance_w2": 0.016171203905417257,
+          "shape": 0.963059740243116,
+          "scale_w": 0.12958196537618238,
+          "covariance_term_w2": 3.85296672194101e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 4.639383329080488
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c04",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.24246423135146322,
+        0.24519716996031926,
+        0.21956790152266217,
+        0.2927706971655554,
+        0.1405063447485505
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8682541678442832,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "5e1a3cde63b82217717c2614cf73cc92c65b2dc9f3720e5852208850591511e8",
+      "bob_rate": 4.658000866255475,
+      "dep_gamma": 0.9003542519569048,
+      "dep_empirical": 0.89765,
+      "dep_lower": 0.8800080082290447,
+      "public_mean_rate_sic": [
+        0.49382419066557137,
+        0.6035260634797323,
+        0.9027807189116994
+      ],
+      "public_rate_lower_sic": [
+        0.48950840403233303,
+        0.5982515960043284,
+        0.8948910224534239
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 3.2210368353553407,
+      "pa_nominal_w": 2.768460723319123,
+      "pr_nominal_w": 0.4525761120362176,
+      "rho2": 114.97842795996603,
+      "rho": 10.722799446038614,
+      "alice_mean_rf_w": 2.796145330552314,
+      "ris_mean_rf_w": 0.4571018694772701,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.09375060151940447,
+          "variance_w2": 0.00912629820009682,
+          "shape": 0.9630602783894262,
+          "scale_w": 0.09734655620537926,
+          "covariance_term_w2": 2.8664778876653145e-10
+        },
+        "h1": {
+          "mean_w": 0.12375729138634296,
+          "variance_w2": 0.01590334074632256,
+          "shape": 0.9630597379249257,
+          "scale_w": 0.12850427290522898,
+          "covariance_term_w2": 3.783950549000721e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 4.658000866255475
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c05",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.34873874451960435,
+        0.21171901443678193,
+        0.18951964365521756,
+        0.250022597388396,
+        0.10897947128871083
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8151076207705427,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "758379c91cb59662349c5a60fce6dcf0357177c1f36045dcaa61f36006c5c6ab",
+      "bob_rate": 5.164857294955486,
+      "dep_gamma": 0.8467651820683434,
+      "dep_empirical": 0.84299,
+      "dep_lower": 0.8253480082290447,
+      "public_mean_rate_sic": [
+        0.41031150495876073,
+        0.47108881609172587,
+        0.6119131069833996
+      ],
+      "public_rate_lower_sic": [
+        0.4067256247380787,
+        0.4669718297225795,
+        0.6065654667117392
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 4.65830274639286,
+      "pa_nominal_w": 4.150643375988216,
+      "pr_nominal_w": 0.5076593704046435,
+      "rho2": 86.02411429438519,
+      "rho": 9.274918559986668,
+      "alice_mean_rf_w": 4.1921498097480985,
+      "ris_mean_rf_w": 0.5127359613559183,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.09040801713640712,
+          "variance_w2": 0.008487125870207706,
+          "shape": 0.9630597787206907,
+          "scale_w": 0.09387581034326167,
+          "covariance_term_w2": 2.0681661933316445e-10
+        },
+        "h1": {
+          "mean_w": 0.1388198479229555,
+          "variance_w2": 0.020010141292684427,
+          "shape": 0.963059175619006,
+          "scale_w": 0.1441446708959801,
+          "covariance_term_w2": 3.175632169007328e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.164857294955486
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c05",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.34711184289365105,
+        0.21171958027512439,
+        0.18964795276475113,
+        0.2515206240664734,
+        0.10797327263815898
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.8151076207705427,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "758379c91cb59662349c5a60fce6dcf0357177c1f36045dcaa61f36006c5c6ab",
+      "bob_rate": 5.158299704884598,
+      "dep_gamma": 0.847643754554577,
+      "dep_empirical": 0.84398,
+      "dep_lower": 0.8263380082290447,
+      "public_mean_rate_sic": [
+        0.4131579489666358,
+        0.4721910047490911,
+        0.614521799469454
+      ],
+      "public_rate_lower_sic": [
+        0.40954719234122894,
+        0.46806438574613213,
+        0.609151360927383
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 4.65830274639286,
+      "pa_nominal_w": 4.155330553925499,
+      "pr_nominal_w": 0.502972192467361,
+      "rho2": 85.13372208539485,
+      "rho": 9.226793705583477,
+      "alice_mean_rf_w": 4.196883859464754,
+      "ris_mean_rf_w": 0.5080019116677554,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.08979704806768739,
+          "variance_w2": 0.008372803093028902,
+          "shape": 0.9630597724654653,
+          "scale_w": 0.09324140685245727,
+          "covariance_term_w2": 2.0329278415714845e-10
+        },
+        "h1": {
+          "mean_w": 0.13753813547885274,
+          "variance_w2": 0.019642343082183687,
+          "shape": 0.9630591743485741,
+          "scale_w": 0.14281379497982075,
+          "covariance_term_w2": 3.113745929443074e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.158299704884598
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c06",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.4275509049347475,
+        0.185728671190239,
+        0.1673723587785455,
+        0.219348065096468,
+        0.0862374418854051
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.7609141255982177,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "a9ef861bf2b81760b758fdc5ca72010388b2e629530225fc5627e16acd82139d",
+      "bob_rate": 5.45137581299938,
+      "dep_gamma": 0.801678715786683,
+      "dep_empirical": 0.7978,
+      "dep_lower": 0.7801580082290447,
+      "public_mean_rate_sic": [
+        0.35323034185179364,
+        0.3862839830837927,
+        0.46729684794383247
+      ],
+      "public_rate_lower_sic": [
+        0.35014334264150077,
+        0.3829081579488045,
+        0.46321306369588233
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 6.597363690620286,
+      "pa_nominal_w": 6.028423922753538,
+      "pr_nominal_w": 0.5689397678667486,
+      "rho2": 66.37825074072623,
+      "rho": 8.147284869250997,
+      "alice_mean_rf_w": 6.0887081619810735,
+      "ris_mean_rf_w": 0.574629163421312,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.08905995009005545,
+          "variance_w2": 0.008235914292874088,
+          "shape": 0.9630594039699814,
+          "scale_w": 0.09247607128171657,
+          "covariance_term_w2": 1.572050949024335e-10
+        },
+        "h1": {
+          "mean_w": 0.15557701761527454,
+          "variance_w2": 0.02513263757814739,
+          "shape": 0.9630588247971549,
+          "scale_w": 0.1615446674797285,
+          "covariance_term_w2": 2.746184704589566e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.45137581299938
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c06",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.4280946407250622,
+        0.18531308144409372,
+        0.16650278254266604,
+        0.22008949528817806,
+        0.08559305484997777
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.7609141255982177,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "a9ef861bf2b81760b758fdc5ca72010388b2e629530225fc5627e16acd82139d",
+      "bob_rate": 5.453167505803668,
+      "dep_gamma": 0.8013491975648606,
+      "dep_empirical": 0.79745,
+      "dep_lower": 0.7798080082290447,
+      "public_mean_rate_sic": [
+        0.35458380681194757,
+        0.38570778124312305,
+        0.46472786097505187
+      ],
+      "public_rate_lower_sic": [
+        0.35148497911997506,
+        0.38233699158283635,
+        0.460666527507114
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 6.597363690620286,
+      "pa_nominal_w": 6.032675178383772,
+      "pr_nominal_w": 0.564688512236514,
+      "rho2": 65.83582885732262,
+      "rho": 8.11392807814579,
+      "alice_mean_rf_w": 6.09300193016761,
+      "ris_mean_rf_w": 0.5703353952521325,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.08831051190855124,
+          "variance_w2": 0.008097887294086222,
+          "shape": 0.9630594043023654,
+          "scale_w": 0.09169788645854392,
+          "covariance_term_w2": 1.546083965649166e-10
+        },
+        "h1": {
+          "mean_w": 0.15441450848587848,
+          "variance_w2": 0.02475844655645749,
+          "shape": 0.9630588242506876,
+          "scale_w": 0.16033756671719548,
+          "covariance_term_w2": 2.703391287693636e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 5.453167505803668
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c07",
+      "method": "gnn_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "gnn_s7_epoch_150_d0050",
+      "allocation_original_id": [
+        0.08191626896528367,
+        0.296791214540543,
+        0.26482849695228977,
+        0.35646401954188367,
+        0.0669501960158268
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.9478329774443446,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "0314a3092f9a390ffbeca69b6ca1a8854fe495fc8baa4a348776f7db4a3d78d0",
+      "bob_rate": 3.200318225498008,
+      "dep_gamma": 0.9692448397085411,
+      "dep_empirical": 0.96801,
+      "dep_lower": 0.9503680082290448,
+      "public_mean_rate_sic": [
+        0.6280012867981937,
+        0.8733592580655359,
+        1.9564607119851611
+      ],
+      "public_rate_lower_sic": [
+        0.6225129970290048,
+        0.865726767349554,
+        1.939362696572367
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 9.757137870773287,
+      "pa_nominal_w": 9.103895577771569,
+      "pr_nominal_w": 0.6532422930017185,
+      "rho2": 50.467335759956214,
+      "rho": 7.104036582109935,
+      "alice_mean_rf_w": 9.194934533549285,
+      "ris_mean_rf_w": 0.659774714316781,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.16399693904167933,
+          "variance_w2": 0.027926645142348012,
+          "shape": 0.9630586086495821,
+          "scale_w": 0.17028759991215775,
+          "covariance_term_w2": 2.2009220863968795e-10
+        },
+        "h1": {
+          "mean_w": 0.1786296059324804,
+          "variance_w2": 0.03313249821664542,
+          "shape": 0.9630585628331133,
+          "scale_w": 0.18548156137773186,
+          "covariance_term_w2": 2.397299954238765e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 3.200318225498008
+    },
+    {
+      "scenario_id": "validation_l021008_k3_c07",
+      "method": "mlp_direct",
+      "budget": 0,
+      "pso_seed": null,
+      "variant_id": "mlp_s7_best_d0050",
+      "allocation_original_id": [
+        0.08092708004092736,
+        0.297184025823026,
+        0.26593105881062207,
+        0.35595783532542447,
+        0.06666172872627547
+      ],
+      "schema": "physics_update_v1",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "original_dep_target": 0.9478329774443446,
+      "physics_profile_sha256": "4ec15ed9e9d85e9716ed311821d800f7f9cfe2bb7243fc4135467d3d9af3fc0d",
+      "scenario_sha256": "0314a3092f9a390ffbeca69b6ca1a8854fe495fc8baa4a348776f7db4a3d78d0",
+      "bob_rate": 3.1847080129658267,
+      "dep_gamma": 0.969632128076446,
+      "dep_empirical": 0.96844,
+      "dep_lower": 0.9507980082290447,
+      "public_mean_rate_sic": [
+        0.6268843291463595,
+        0.8740178098809311,
+        1.9725287295183946
+      ],
+      "public_rate_lower_sic": [
+        0.6214058007595956,
+        0.8663795638950176,
+        1.955290289051813
+      ],
+      "bob_outage": 0.0,
+      "bob_outage_upper": 0.0001417469461642178,
+      "point_checks_without_dep": {
+        "public_average_qos": true,
+        "bob_outage_point_estimate": true,
+        "positive_sic_ceiling_margins": true,
+        "layout_bob_mean_gain_rule": true
+      },
+      "bound_checks_without_dep": {
+        "public_mean_rate_lower_ge_qos": true,
+        "bob_outage_upper_le_limit": true,
+        "positive_sic_ceiling_margins": true
+      },
+      "constants": {
+        "n": 100000,
+        "pool_size": 112,
+        "alpha_family": 0.000234375,
+        "alpha_each_metric_family": 7.8125e-05,
+        "cdf_epsilon_each": 0.00882099588547764,
+        "dep_subtraction": 0.01764199177095528,
+        "rate_fraction_subtraction": 0.00873908222008207,
+        "outage_alpha_per_candidate": 6.975446428571429e-07
+      },
+      "p0_w": 9.757137870773287,
+      "pa_nominal_w": 9.106710192886927,
+      "pr_nominal_w": 0.6504276778863579,
+      "rho2": 50.23435716708997,
+      "rho": 7.087619993135211,
+      "alice_mean_rf_w": 9.197777294815797,
+      "ris_mean_rf_w": 0.6569319530577221,
+      "rf_checks": {
+        "alice_rf": true,
+        "ris_rf": true,
+        "gain": true
+      },
+      "domain_checks": {
+        "mb_interval": true,
+        "s_interval": true
+      },
+      "gamma_moments": {
+        "model": "full_paired_covariance_gamma_approximation",
+        "ddof": 0,
+        "sample_count": 100000,
+        "xy_mean": [
+          27.03444960864502,
+          29.84405670832094
+        ],
+        "xy_covariance": [
+          [
+            758.8965858729325,
+            11.216464978910862
+          ],
+          [
+            11.216464978910862,
+            881.8576272910716
+          ]
+        ],
+        "h0": {
+          "mean_w": 0.16346626496903457,
+          "variance_w2": 0.027746203153605997,
+          "shape": 0.963058607874924,
+          "scale_w": 0.16973657016548316,
+          "covariance_term_w2": 2.1836726615407302e-10
+        },
+        "h1": {
+          "mean_w": 0.17785994726965296,
+          "variance_w2": 0.032847598338065574,
+          "shape": 0.9630585626744088,
+          "scale_w": 0.18468237982925648,
+          "covariance_term_w2": 2.375951476883871e-10
+        }
+      },
+      "passed_communication": true,
+      "passed_rf": true,
+      "passed": true,
+      "gated_bob_rate": 3.1847080129658267
+    }
+  ]
+}
