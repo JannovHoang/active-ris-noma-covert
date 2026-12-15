@@ -1,0 +1,2923 @@
+{
+  "schema": "physics_benchmark_v1",
+  "manifest_sha256": "3390f1ef6aa09c003288ff9104d0366d1fd25b9308ccfd37d0793b80bb3d6ec1",
+  "completed": true,
+  "mode": "full",
+  "selection_protocol_sha256": "45ef89a0192f2fa7539970aecc2d402bbcffe4be2ca8a7c9d64d37ae9ad896b4",
+  "selected_models": {
+    "gnn": {
+      "id": "gnn_s7_epoch_150_d0050",
+      "checkpoint_id": "gnn_s7_epoch_150",
+      "delta": 0.005,
+      "kind": "gnn",
+      "seed": 7,
+      "path": "fits/gnn_s7/epoch_150.pt",
+      "sha256": "7bb52ade0c799fbd517960c0e64b778a915b6a58e731d2e59458945453920dd5",
+      "epoch": 150,
+      "state_sha256": "716c3a709342a6d1131e5e8db9d53b9a600e18aee70c3471992fd521a35323ef",
+      "validation_errors": {
+        "weighted_loss": 0.0006772346406374505,
+        "mse": 0.005837127987193226
+      }
+    },
+    "mlp": {
+      "id": "mlp_s7_best_d0050",
+      "checkpoint_id": "mlp_s7_best",
+      "delta": 0.005,
+      "kind": "mlp",
+      "seed": 7,
+      "path": "fits/mlp_s7/best.pt",
+      "sha256": "3d54d0ee01de0fcfbb5fbcf708d8723e633e256cbd1263e9c01692555676e505",
+      "epoch": 175,
+      "state_sha256": "dfd87d3a018c3407d4ec7d7cfa43dca6529e1e8de13cbe95cd5b1b01e474ba5e",
+      "validation_errors": {
+        "weighted_loss": 0.0006744167784689316,
+        "mse": 0.0058294524129837684
+      }
+    }
+  },
+  "full_budget": 1800,
+  "short_budget": 150,
+  "counts": {
+    "layouts": 40,
+    "bank_groups": 200,
+    "scenarios": 1600,
+    "direct_predictions": 3200,
+    "planned_pso_runs": 19200,
+    "planned_objective_evaluations": 10800000,
+    "audit_assessments": 22400,
+    "production_fading_banks": 400,
+    "audit_family_size": 112,
+    "alpha_per_group": 0.00025
+  },
+  "by_regime": [
+    {
+      "name": "seen_k",
+      "layout_clusters": 40,
+      "unique_scenarios": 1280,
+      "methods": [
+        {
+          "population": "seen_k",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 3840,
+          "unique_scenarios": 1280,
+          "passed": 3816,
+          "pass_rate": 0.99375,
+          "mean_gated_bob_rate": 4.629450469365634,
+          "mean_rate_passed": 4.6585665100534674,
+          "mean_bob_rate_all": 4.6581822291008335,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.98125,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.554767153143782,
+              4.67931328030336
+            ],
+            "mean_rate_passed": [
+              4.630362864890879,
+              4.682728441274731
+            ],
+            "mean_bob_rate_all": [
+              4.630119547071857,
+              4.682329966216939
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 2.1500254814583326,
+          "median_instrumented_allocation_seconds": 1.969885600001362,
+          "p95_instrumented_allocation_seconds": 3.3201189899988095
+        },
+        {
+          "population": "seen_k",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 3840,
+          "unique_scenarios": 1280,
+          "passed": 3810,
+          "pass_rate": 0.9921875,
+          "mean_gated_bob_rate": 4.5512846212380955,
+          "mean_rate_passed": 4.5871215080194965,
+          "mean_bob_rate_all": 4.585616985362723,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 7,
+            "gamma_dep_ge_target": 4,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.97890625,
+              0.9994791666666667
+            ],
+            "mean_gated_bob_rate": [
+              4.480008563192353,
+              4.599450426650326
+            ],
+            "mean_rate_passed": [
+              4.561325575487959,
+              4.609008121193849
+            ],
+            "mean_bob_rate_all": [
+              4.559630718676069,
+              4.607902538981504
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.18054210848953572,
+          "median_instrumented_allocation_seconds": 0.1640821999990294,
+          "p95_instrumented_allocation_seconds": 0.2781212350033456
+        },
+        {
+          "population": "seen_k",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 1280,
+          "unique_scenarios": 1280,
+          "passed": 1268,
+          "pass_rate": 0.990625,
+          "mean_gated_bob_rate": 4.607291266727257,
+          "mean_rate_passed": 4.65089339227988,
+          "mean_bob_rate_all": 4.647835862589032,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 3,
+            "public_average_qos": 1,
+            "public_mean_rate_lower_ge_qos": 1,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.97578125,
+              0.99921875
+            ],
+            "mean_gated_bob_rate": [
+              4.533180997518229,
+              4.657764459540379
+            ],
+            "mean_rate_passed": [
+              4.632090286490974,
+              4.668174616150574
+            ],
+            "mean_bob_rate_all": [
+              4.625760695283561,
+              4.667230043439567
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.004500575078142788,
+          "median_instrumented_allocation_seconds": 0.003990199997133459,
+          "p95_instrumented_allocation_seconds": 0.006452159998116258
+        },
+        {
+          "population": "seen_k",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 1280,
+          "unique_scenarios": 1280,
+          "passed": 1271,
+          "pass_rate": 0.99296875,
+          "mean_gated_bob_rate": 4.6047745405720395,
+          "mean_rate_passed": 4.637381126618576,
+          "mean_bob_rate_all": 4.63784497319666,
+          "failed_check_counts": {
+            "public_mean_rate_lower_ge_qos": 1,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.9796875,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.533299293797794,
+              4.6521949018155215
+            ],
+            "mean_rate_passed": [
+              4.612443212837464,
+              4.659007018230746
+            ],
+            "mean_bob_rate_all": [
+              4.612944776880872,
+              4.659398987621857
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.0036956242186192865,
+          "median_instrumented_allocation_seconds": 0.003253650000260677,
+          "p95_instrumented_allocation_seconds": 0.00525298999982624
+        },
+        {
+          "population": "seen_k",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 3840,
+          "unique_scenarios": 1280,
+          "passed": 3816,
+          "pass_rate": 0.99375,
+          "mean_gated_bob_rate": 4.612347239492005,
+          "mean_rate_passed": 4.641355712696357,
+          "mean_bob_rate_all": 4.64081726301854,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.98125,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.537973091107408,
+              4.661898700132969
+            ],
+            "mean_rate_passed": [
+              4.612500936418172,
+              4.665899150066629
+            ],
+            "mean_bob_rate_all": [
+              4.612014771105274,
+              4.665367435906981
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.1850510324219433,
+          "median_instrumented_allocation_seconds": 0.1683273000016925,
+          "p95_instrumented_allocation_seconds": 0.2844157199937399
+        },
+        {
+          "population": "seen_k",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 3840,
+          "unique_scenarios": 1280,
+          "passed": 3816,
+          "pass_rate": 0.99375,
+          "mean_gated_bob_rate": 4.608931510728488,
+          "mean_rate_passed": 4.637918501362001,
+          "mean_bob_rate_all": 4.637278466935806,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.98125,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.534757743891489,
+              4.658527319385142
+            ],
+            "mean_rate_passed": [
+              4.609344659716469,
+              4.662385691110428
+            ],
+            "mean_bob_rate_all": [
+              4.6087892461820665,
+              4.661831882163535
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.18465112614572377,
+          "median_instrumented_allocation_seconds": 0.16771169999992708,
+          "p95_instrumented_allocation_seconds": 0.28407092000670664
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "seen_k",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.01710322987362911,
+          "gated_rate_difference_ci95": [
+            -0.020021348746303548,
+            -0.014550400836162703
+          ],
+          "gated_rate_ratio": 0.9963055593775534,
+          "gated_rate_ratio_ci95": [
+            0.9956759856531434,
+            0.9968566566526106
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.0205189586371457,
+          "gated_rate_difference_ci95": [
+            -0.023636232133818668,
+            -0.01759188193060355
+          ],
+          "gated_rate_ratio": 0.9955677334117893,
+          "gated_rate_ratio_ci95": [
+            0.9949043990112555,
+            0.9961977432832424
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0015625000000000222,
+          "pass_rate_difference_ci95": [
+            0.0005208333333333037,
+            0.0031250000000000444
+          ],
+          "gated_rate_difference": 0.06106261825390913,
+          "gated_rate_difference_ci95": [
+            0.05442962110629921,
+            0.06796006182229601
+          ],
+          "gated_rate_ratio": 1.0134165677024387,
+          "gated_rate_ratio_ci95": [
+            1.0120047066966258,
+            1.0149020076216098
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0015625000000000222,
+          "pass_rate_difference_ci95": [
+            0.0005208333333333037,
+            0.0031250000000000444
+          ],
+          "gated_rate_difference": 0.05764688949039254,
+          "gated_rate_difference_ci95": [
+            0.05125669180664507,
+            0.06444837645755301
+          ],
+          "gated_rate_ratio": 1.0126660699753625,
+          "gated_rate_ratio_ci95": [
+            1.0113108484995041,
+            1.014134685232203
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.00341572876351659,
+          "gated_rate_difference_ci95": [
+            0.001025484371861518,
+            0.005841714595808711
+          ],
+          "gated_rate_ratio": 1.0007411107662514,
+          "gated_rate_ratio_ci95": [
+            1.0002226792203521,
+            1.001267119382074
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.002343749999999978,
+          "pass_rate_difference_ci95": [
+            -0.006249999999999978,
+            0.0
+          ],
+          "gated_rate_difference": 0.0025167261552176967,
+          "gated_rate_difference_ci95": [
+            -0.007718107889186454,
+            0.009787272418293975
+          ],
+          "gated_rate_ratio": 1.0005465470965067,
+          "gated_rate_ratio_ci95": [
+            0.9983079842033401,
+            1.0021250516715863
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0031250000000000444,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.007031250000000044
+          ],
+          "gated_rate_difference": 0.005055972764747452,
+          "gated_rate_difference_ci95": [
+            -0.006020267571094418,
+            0.01754160429092221
+          ],
+          "gated_rate_ratio": 1.0010973850950688,
+          "gated_rate_ratio_ci95": [
+            0.9986996773147331,
+            1.0038116428545671
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "seen_k",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0007812500000000666,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.002343750000000089
+          ],
+          "gated_rate_difference": 0.004156970156448558,
+          "gated_rate_difference_ci95": [
+            -0.005929795414169714,
+            0.016228341369023833
+          ],
+          "gated_rate_ratio": 1.0009027521586176,
+          "gated_rate_ratio_ci95": [
+            0.9987067008317424,
+            1.0035295137527969
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    },
+    {
+      "name": "unseen_k",
+      "layout_clusters": 40,
+      "unique_scenarios": 320,
+      "methods": [
+        {
+          "population": "unseen_k",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 936,
+          "pass_rate": 0.975,
+          "mean_gated_bob_rate": 4.505827859095424,
+          "mean_rate_passed": 4.621361906764537,
+          "mean_bob_rate_all": 4.6202466162952955,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.925,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.2606697969297205,
+              4.639575208443787
+            ],
+            "mean_rate_passed": [
+              4.594652962740951,
+              4.644575243211247
+            ],
+            "mean_bob_rate_all": [
+              4.59418017249094,
+              4.642809216895484
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 2.764980490520755,
+          "median_instrumented_allocation_seconds": 2.223529349999808,
+          "p95_instrumented_allocation_seconds": 3.7298742949997177
+        },
+        {
+          "population": "unseen_k",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 877,
+          "pass_rate": 0.9135416666666667,
+          "mean_gated_bob_rate": 3.668527603304884,
+          "mean_rate_passed": 4.015720067471709,
+          "mean_bob_rate_all": 4.036267839510779,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 48,
+            "public_average_qos": 19,
+            "public_mean_rate_lower_ge_qos": 21,
+            "gamma_dep_ge_target": 22,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.859375,
+              0.9479166666666666
+            ],
+            "mean_gated_bob_rate": [
+              3.447852073516397,
+              3.808952535207788
+            ],
+            "mean_rate_passed": [
+              3.986514114065546,
+              4.042699709437161
+            ],
+            "mean_bob_rate_all": [
+              4.007812570352121,
+              4.063914895382216
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.23085926437508988,
+          "median_instrumented_allocation_seconds": 0.18702440000197385,
+          "p95_instrumented_allocation_seconds": 0.3206806049980514
+        },
+        {
+          "population": "unseen_k",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 295,
+          "pass_rate": 0.921875,
+          "mean_gated_bob_rate": 4.087586059417522,
+          "mean_rate_passed": 4.4339916576732445,
+          "mean_bob_rate_all": 4.479494213618345,
+          "failed_check_counts": {
+            "public_average_qos": 13,
+            "public_mean_rate_lower_ge_qos": 17,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.865625,
+              0.9625
+            ],
+            "mean_gated_bob_rate": [
+              3.831672744468396,
+              4.280121062539383
+            ],
+            "mean_rate_passed": [
+              4.405246279128644,
+              4.460994176374211
+            ],
+            "mean_bob_rate_all": [
+              4.457498334339158,
+              4.4988396703790485
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.00523935531260804,
+          "median_instrumented_allocation_seconds": 0.004308800000217161,
+          "p95_instrumented_allocation_seconds": 0.007493079999585464
+        },
+        {
+          "population": "unseen_k",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 295,
+          "pass_rate": 0.921875,
+          "mean_gated_bob_rate": 4.090225998048211,
+          "mean_rate_passed": 4.436855319916704,
+          "mean_bob_rate_all": 4.482484030010449,
+          "failed_check_counts": {
+            "public_mean_rate_lower_ge_qos": 17,
+            "public_average_qos": 11,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.865625,
+              0.9625
+            ],
+            "mean_gated_bob_rate": [
+              3.833876519042242,
+              4.2817481879995425
+            ],
+            "mean_rate_passed": [
+              4.405211604899942,
+              4.465664220246923
+            ],
+            "mean_bob_rate_all": [
+              4.457037806148382,
+              4.50455364862464
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.004278603437478523,
+          "median_instrumented_allocation_seconds": 0.00349129999995057,
+          "p95_instrumented_allocation_seconds": 0.006062464997194187
+        },
+        {
+          "population": "unseen_k",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 920,
+          "pass_rate": 0.9583333333333334,
+          "mean_gated_bob_rate": 4.236720519152969,
+          "mean_rate_passed": 4.420925759116141,
+          "mean_bob_rate_all": 4.433767605828833,
+          "failed_check_counts": {
+            "public_average_qos": 10,
+            "public_mean_rate_lower_ge_qos": 16,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.9041666666666667,
+              0.990625
+            ],
+            "mean_gated_bob_rate": [
+              3.992621825687925,
+              4.387976835001648
+            ],
+            "mean_rate_passed": [
+              4.389418451284956,
+              4.451075491350405
+            ],
+            "mean_bob_rate_all": [
+              4.403645045860169,
+              4.461885799274353
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.2356959236459981,
+          "median_instrumented_allocation_seconds": 0.1912388499986264,
+          "p95_instrumented_allocation_seconds": 0.3272040849966288
+        },
+        {
+          "population": "unseen_k",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 920,
+          "pass_rate": 0.9583333333333334,
+          "mean_gated_bob_rate": 4.244052008878786,
+          "mean_rate_passed": 4.42857600926482,
+          "mean_bob_rate_all": 4.4416851721832185,
+          "failed_check_counts": {
+            "public_mean_rate_lower_ge_qos": 16,
+            "public_average_qos": 9,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.9041666666666667,
+              0.990625
+            ],
+            "mean_gated_bob_rate": [
+              4.000235100344459,
+              4.394983469364756
+            ],
+            "mean_rate_passed": [
+              4.397302560978249,
+              4.45797981095776
+            ],
+            "mean_bob_rate_all": [
+              4.411462243749703,
+              4.469448095410232
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.23513879979156324,
+          "median_instrumented_allocation_seconds": 0.19051374999980908,
+          "p95_instrumented_allocation_seconds": 0.3272531000071467
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "unseen_k",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.016666666666666607,
+          "pass_rate_difference_ci95": [
+            -0.027083333333333237,
+            -0.008333333333333304
+          ],
+          "gated_rate_difference": -0.2691073399424555,
+          "gated_rate_difference_ci95": [
+            -0.32828760731454826,
+            -0.21596939222895897
+          ],
+          "gated_rate_ratio": 0.9402757166145977,
+          "gated_rate_ratio_ci95": [
+            0.9277786641610379,
+            0.9515822525944775
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.016666666666666607,
+          "pass_rate_difference_ci95": [
+            -0.027083333333333237,
+            -0.008333333333333304
+          ],
+          "gated_rate_difference": -0.2617758502166385,
+          "gated_rate_difference_ci95": [
+            -0.3196396145694522,
+            -0.20978509640343343
+          ],
+          "gated_rate_ratio": 0.9419028293128819,
+          "gated_rate_ratio_ci95": [
+            0.929601769731804,
+            0.9530495884416158
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.044791666666666674,
+          "pass_rate_difference_ci95": [
+            0.028124999999999956,
+            0.06145833333333339
+          ],
+          "gated_rate_difference": 0.5681929158480847,
+          "gated_rate_difference_ci95": [
+            0.48074896327401734,
+            0.6565110758028067
+          ],
+          "gated_rate_ratio": 1.1548830967869,
+          "gated_rate_ratio_ci95": [
+            1.1309474672044244,
+            1.17999137919184
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.044791666666666674,
+          "pass_rate_difference_ci95": [
+            0.028124999999999956,
+            0.06145833333333339
+          ],
+          "gated_rate_difference": 0.5755244055739017,
+          "gated_rate_difference_ci95": [
+            0.4897169486047932,
+            0.662628514897936
+          ],
+          "gated_rate_ratio": 1.156881579698467,
+          "gated_rate_ratio_ci95": [
+            1.1330542451478598,
+            1.181538490374732
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.0073314897258169864,
+          "gated_rate_difference_ci95": [
+            -0.013013841098696877,
+            -0.003058457824363072
+          ],
+          "gated_rate_ratio": 0.9982725259467888,
+          "gated_rate_ratio_ci95": [
+            0.9969228456016487,
+            0.9992879281816152
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.0026399386306890094,
+          "gated_rate_difference_ci95": [
+            -0.007196689665214517,
+            0.002602258194472348
+          ],
+          "gated_rate_ratio": 0.9993545738959293,
+          "gated_rate_ratio_ci95": [
+            0.998237457444915,
+            1.0006374404227443
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.03645833333333337,
+          "pass_rate_difference_ci95": [
+            0.02083333333333337,
+            0.05312499999999998
+          ],
+          "gated_rate_difference": 0.14913445973544626,
+          "gated_rate_difference_ci95": [
+            0.07874552996316134,
+            0.22538214643823018
+          ],
+          "gated_rate_ratio": 1.036484726576423,
+          "gated_rate_ratio_ci95": [
+            1.0188972593553083,
+            1.0562828717425743
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "unseen_k",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.03645833333333337,
+          "pass_rate_difference_ci95": [
+            0.02083333333333337,
+            0.05312499999999998
+          ],
+          "gated_rate_difference": 0.15382601083057423,
+          "gated_rate_difference_ci95": [
+            0.08345247899660638,
+            0.22974287490674028
+          ],
+          "gated_rate_ratio": 1.0376081935091062,
+          "gated_rate_ratio_ci95": [
+            1.0200445588266243,
+            1.0575181417468533
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    }
+  ],
+  "by_k": [
+    {
+      "name": "K=2",
+      "layout_clusters": 40,
+      "unique_scenarios": 320,
+      "methods": [
+        {
+          "population": "K=2",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.655949527370231,
+          "mean_rate_passed": 4.655949527370231,
+          "mean_bob_rate_all": 4.655949527370231,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.6282615087091195,
+              4.680391832017927
+            ],
+            "mean_rate_passed": [
+              4.6282615087091195,
+              4.680391832017927
+            ],
+            "mean_bob_rate_all": [
+              4.6282615087091195,
+              4.680391832017927
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 1.7988685241666833,
+          "median_instrumented_allocation_seconds": 1.4405263500011642,
+          "p95_instrumented_allocation_seconds": 2.422887140000603
+        },
+        {
+          "population": "K=2",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.648925526025791,
+          "mean_rate_passed": 4.648925526025791,
+          "mean_bob_rate_all": 4.648925526025791,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.620796742052587,
+              4.673755737582583
+            ],
+            "mean_rate_passed": [
+              4.620796742052587,
+              4.673755737582583
+            ],
+            "mean_bob_rate_all": [
+              4.620796742052587,
+              4.673755737582583
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.15164536072913581,
+          "median_instrumented_allocation_seconds": 0.12282350000168663,
+          "p95_instrumented_allocation_seconds": 0.21223336499824655
+        },
+        {
+          "population": "K=2",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 320,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.649163747348786,
+          "mean_rate_passed": 4.649163747348786,
+          "mean_bob_rate_all": 4.649163747348786,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.626922703774,
+              4.669367082123036
+            ],
+            "mean_rate_passed": [
+              4.626922703774,
+              4.669367082123036
+            ],
+            "mean_bob_rate_all": [
+              4.626922703774,
+              4.669367082123036
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.004014756562764887,
+          "median_instrumented_allocation_seconds": 0.0033415500020055333,
+          "p95_instrumented_allocation_seconds": 0.005505295001603372
+        },
+        {
+          "population": "K=2",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 320,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.630655230589005,
+          "mean_rate_passed": 4.630655230589005,
+          "mean_bob_rate_all": 4.630655230589005,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.605937831452052,
+              4.652859022712559
+            ],
+            "mean_rate_passed": [
+              4.605937831452052,
+              4.652859022712559
+            ],
+            "mean_bob_rate_all": [
+              4.605937831452052,
+              4.652859022712559
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.003295376250105164,
+          "median_instrumented_allocation_seconds": 0.0027465500024845824,
+          "p95_instrumented_allocation_seconds": 0.004612310003722087
+        },
+        {
+          "population": "K=2",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.650172560541565,
+          "mean_rate_passed": 4.650172560541565,
+          "mean_bob_rate_all": 4.650172560541565,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.622170261057606,
+              4.674963388994934
+            ],
+            "mean_rate_passed": [
+              4.622170261057606,
+              4.674963388994934
+            ],
+            "mean_bob_rate_all": [
+              4.622170261057606,
+              4.674963388994934
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.1559919442712309,
+          "median_instrumented_allocation_seconds": 0.12574525000309222,
+          "p95_instrumented_allocation_seconds": 0.21781629000033717
+        },
+        {
+          "population": "K=2",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.649995550682076,
+          "mean_rate_passed": 4.649995550682076,
+          "mean_bob_rate_all": 4.649995550682076,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.621986216993182,
+              4.6747596821532715
+            ],
+            "mean_rate_passed": [
+              4.621986216993182,
+              4.6747596821532715
+            ],
+            "mean_bob_rate_all": [
+              4.621986216993182,
+              4.6747596821532715
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.1555534232292454,
+          "median_instrumented_allocation_seconds": 0.12594594999973197,
+          "p95_instrumented_allocation_seconds": 0.21832593500876102
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "K=2",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.005776966828666019,
+          "gated_rate_difference_ci95": [
+            -0.006696266382153504,
+            -0.0050629975347077135
+          ],
+          "gated_rate_ratio": 0.9987592290692359,
+          "gated_rate_ratio_ci95": [
+            0.99855977831276,
+            0.9989150937748069
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.005953976688155116,
+          "gated_rate_difference_ci95": [
+            -0.006787689131865093,
+            -0.005304679962974923
+          ],
+          "gated_rate_ratio": 0.9987212110756024,
+          "gated_rate_ratio_ci95": [
+            0.9985385537853272,
+            0.9988636580800885
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.0012470345157735707,
+          "gated_rate_difference_ci95": [
+            0.0007429930531595242,
+            0.0017149610073981857
+          ],
+          "gated_rate_ratio": 1.0002682414482211,
+          "gated_rate_ratio_ci95": [
+            1.0001597195167273,
+            1.0003696256084507
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.001070024656284474,
+          "gated_rate_difference_ci95": [
+            0.0006038739258325432,
+            0.001524518493846227
+          ],
+          "gated_rate_ratio": 1.0002301660136939,
+          "gated_rate_ratio_ci95": [
+            1.0001298779696555,
+            1.00032823614913
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.00017700985948909675,
+          "gated_rate_difference_ci95": [
+            -0.00018665018599335335,
+            0.0005492929804973289
+          ],
+          "gated_rate_ratio": 1.000038066672873,
+          "gated_rate_ratio_ci95": [
+            0.9999597563837587,
+            1.000118273987577
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.01850851675978138,
+          "gated_rate_difference_ci95": [
+            0.014320973148693983,
+            0.023363741105627688
+          ],
+          "gated_rate_ratio": 1.0039969541756248,
+          "gated_rate_ratio_ci95": [
+            1.0030840649654384,
+            1.0050636082612279
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.0010088131927785682,
+          "gated_rate_difference_ci95": [
+            -0.007955909937183425,
+            0.009362671699536721
+          ],
+          "gated_rate_ratio": 1.000216988096699,
+          "gated_rate_ratio_ci95": [
+            0.9982872336418958,
+            1.0020133062538104
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=2",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.01934032009307085,
+          "gated_rate_difference_ci95": [
+            0.011148142025798525,
+            0.02706053051955712
+          ],
+          "gated_rate_ratio": 1.0041765839022765,
+          "gated_rate_ratio_ci95": [
+            1.0024073481634392,
+            1.0058388439614574
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    },
+    {
+      "name": "K=3",
+      "layout_clusters": 40,
+      "unique_scenarios": 320,
+      "methods": [
+        {
+          "population": "K=3",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.657686236988543,
+          "mean_rate_passed": 4.657686236988543,
+          "mean_bob_rate_all": 4.657686236988543,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.628753564946561,
+              4.682224727439195
+            ],
+            "mean_rate_passed": [
+              4.628753564946561,
+              4.682224727439195
+            ],
+            "mean_bob_rate_all": [
+              4.628753564946561,
+              4.682224727439195
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 2.007308780104131,
+          "median_instrumented_allocation_seconds": 1.6083766499996273,
+          "p95_instrumented_allocation_seconds": 2.6747222200010583
+        },
+        {
+          "population": "K=3",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.647363185894862,
+          "mean_rate_passed": 4.647363185894862,
+          "mean_bob_rate_all": 4.647363185894862,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.618197944684962,
+              4.672184324488331
+            ],
+            "mean_rate_passed": [
+              4.618197944684962,
+              4.672184324488331
+            ],
+            "mean_bob_rate_all": [
+              4.618197944684962,
+              4.672184324488331
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.16850680406242874,
+          "median_instrumented_allocation_seconds": 0.13716930000009597,
+          "p95_instrumented_allocation_seconds": 0.23303643999843188
+        },
+        {
+          "population": "K=3",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 319,
+          "pass_rate": 0.996875,
+          "mean_gated_bob_rate": 4.640085469801368,
+          "mean_rate_passed": 4.654631192277233,
+          "mean_bob_rate_all": 4.650039677527967,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 1
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.990625,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.600308256341009,
+              4.668619886418469
+            ],
+            "mean_rate_passed": [
+              4.634983751130293,
+              4.6716964810879205
+            ],
+            "mean_bob_rate_all": [
+              4.627533203957398,
+              4.669575801346209
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.0043483578121026765,
+          "median_instrumented_allocation_seconds": 0.0036558500014507445,
+          "p95_instrumented_allocation_seconds": 0.005962735006323783
+        },
+        {
+          "population": "K=3",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 320,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.637975392369574,
+          "mean_rate_passed": 4.637975392369574,
+          "mean_bob_rate_all": 4.637975392369574,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.611656448101736,
+              4.660566693614485
+            ],
+            "mean_rate_passed": [
+              4.611656448101736,
+              4.660566693614485
+            ],
+            "mean_bob_rate_all": [
+              4.611656448101736,
+              4.660566693614485
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.0035353518747569977,
+          "median_instrumented_allocation_seconds": 0.0029566000011982396,
+          "p95_instrumented_allocation_seconds": 0.00482240499695763
+        },
+        {
+          "population": "K=3",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.649370564423432,
+          "mean_rate_passed": 4.649370564423432,
+          "mean_bob_rate_all": 4.649370564423432,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.619793141688686,
+              4.674382742504769
+            ],
+            "mean_rate_passed": [
+              4.619793141688686,
+              4.674382742504769
+            ],
+            "mean_bob_rate_all": [
+              4.619793141688686,
+              4.674382742504769
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.17311550260374134,
+          "median_instrumented_allocation_seconds": 0.14095234999695094,
+          "p95_instrumented_allocation_seconds": 0.23884687500940344
+        },
+        {
+          "population": "K=3",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.649562109398074,
+          "mean_rate_passed": 4.649562109398074,
+          "mean_bob_rate_all": 4.649562109398074,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.619997178813282,
+              4.674593514500129
+            ],
+            "mean_rate_passed": [
+              4.619997178813282,
+              4.674593514500129
+            ],
+            "mean_bob_rate_all": [
+              4.619997178813282,
+              4.674593514500129
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.17266335187472728,
+          "median_instrumented_allocation_seconds": 0.14089185000193538,
+          "p95_instrumented_allocation_seconds": 0.23931808499728502
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "K=3",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.008315672565110788,
+          "gated_rate_difference_ci95": [
+            -0.009475635725785515,
+            -0.007308809139696138
+          ],
+          "gated_rate_ratio": 0.9982146344468048,
+          "gated_rate_ratio_ci95": [
+            0.997958280851551,
+            0.9984356162475981
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.008124127590468433,
+          "gated_rate_difference_ci95": [
+            -0.00921664530864572,
+            -0.007134459539385696
+          ],
+          "gated_rate_ratio": 0.9982557589375705,
+          "gated_rate_ratio_ci95": [
+            0.998013408333464,
+            0.9984721436951169
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.002007378528570136,
+          "gated_rate_difference_ci95": [
+            0.0012615166701029246,
+            0.002754067432899654
+          ],
+          "gated_rate_ratio": 1.000431939241302,
+          "gated_rate_ratio_ci95": [
+            1.000272075666845,
+            1.0005909723039503
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.002198923503212491,
+          "gated_rate_difference_ci95": [
+            0.001385624812384334,
+            0.003019945986558125
+          ],
+          "gated_rate_ratio": 1.000473155080689,
+          "gated_rate_ratio_ci95": [
+            1.0002983792211446,
+            1.0006492280640549
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.00019154497464235476,
+          "gated_rate_difference_ci95": [
+            -0.0007886169664226506,
+            0.00036342671777422897
+          ],
+          "gated_rate_ratio": 0.999958803652874,
+          "gated_rate_ratio_ci95": [
+            0.9998304180209961,
+            1.000078063150504
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.0031250000000000444,
+          "pass_rate_difference_ci95": [
+            -0.009375000000000022,
+            0.0
+          ],
+          "gated_rate_difference": 0.002110077431793478,
+          "gated_rate_difference_ci95": [
+            -0.018164819958526212,
+            0.014312539995438711
+          ],
+          "gated_rate_ratio": 1.0004549565819743,
+          "gated_rate_ratio_ci95": [
+            0.9960811888809232,
+            1.0030894518810574
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0031250000000000444,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.009375000000000022
+          ],
+          "gated_rate_difference": 0.009285094622064172,
+          "gated_rate_difference_ci95": [
+            -0.005226942309281601,
+            0.029109792260748876
+          ],
+          "gated_rate_ratio": 1.0020010611189154,
+          "gated_rate_ratio_ci95": [
+            0.998876852813589,
+            1.0063121527924517
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=3",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.011586717028500004,
+          "gated_rate_difference_ci95": [
+            0.0035102275776866423,
+            0.01904552711890417
+          ],
+          "gated_rate_ratio": 1.0024982273617844,
+          "gated_rate_ratio_ci95": [
+            1.0007593070173786,
+            1.0041033535987989
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    },
+    {
+      "name": "K=4",
+      "layout_clusters": 40,
+      "unique_scenarios": 320,
+      "methods": [
+        {
+          "population": "K=4",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.661314787959444,
+          "mean_rate_passed": 4.661314787959444,
+          "mean_bob_rate_all": 4.661314787959444,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.632921273345341,
+              4.685590610568404
+            ],
+            "mean_rate_passed": [
+              4.632921273345341,
+              4.685590610568404
+            ],
+            "mean_bob_rate_all": [
+              4.632921273345341,
+              4.685590610568404
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 2.2719553960416645,
+          "median_instrumented_allocation_seconds": 1.8071299500006717,
+          "p95_instrumented_allocation_seconds": 3.019349735001015
+        },
+        {
+          "population": "K=4",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.6194088943139615,
+          "mean_rate_passed": 4.6194088943139615,
+          "mean_bob_rate_all": 4.6194088943139615,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.591289234597576,
+              4.643165229769609
+            ],
+            "mean_rate_passed": [
+              4.591289234597576,
+              4.643165229769609
+            ],
+            "mean_bob_rate_all": [
+              4.591289234597576,
+              4.643165229769609
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.19099191645829403,
+          "median_instrumented_allocation_seconds": 0.15367850000075123,
+          "p95_instrumented_allocation_seconds": 0.2626321550034845
+        },
+        {
+          "population": "K=4",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 320,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.6510062572905255,
+          "mean_rate_passed": 4.6510062572905255,
+          "mean_bob_rate_all": 4.6510062572905255,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.628600529576671,
+              4.67048453642044
+            ],
+            "mean_rate_passed": [
+              4.628600529576671,
+              4.67048453642044
+            ],
+            "mean_bob_rate_all": [
+              4.628600529576671,
+              4.67048453642044
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.0046578140624774274,
+          "median_instrumented_allocation_seconds": 0.00387600000067323,
+          "p95_instrumented_allocation_seconds": 0.0062759249987720984
+        },
+        {
+          "population": "K=4",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 320,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.641434042128198,
+          "mean_rate_passed": 4.641434042128198,
+          "mean_bob_rate_all": 4.641434042128198,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.616719581685977,
+              4.6628119531710785
+            ],
+            "mean_rate_passed": [
+              4.616719581685977,
+              4.6628119531710785
+            ],
+            "mean_bob_rate_all": [
+              4.616719581685977,
+              4.6628119531710785
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.00382916156236206,
+          "median_instrumented_allocation_seconds": 0.0031750499983900227,
+          "p95_instrumented_allocation_seconds": 0.005300844999510446
+        },
+        {
+          "population": "K=4",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.647699063568199,
+          "mean_rate_passed": 4.647699063568199,
+          "mean_bob_rate_all": 4.647699063568199,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.618556530589281,
+              4.672483547374421
+            ],
+            "mean_rate_passed": [
+              4.618556530589281,
+              4.672483547374421
+            ],
+            "mean_bob_rate_all": [
+              4.618556530589281,
+              4.672483547374421
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.19546163604165562,
+          "median_instrumented_allocation_seconds": 0.15788304999841785,
+          "p95_instrumented_allocation_seconds": 0.2669382649964973
+        },
+        {
+          "population": "K=4",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 960,
+          "pass_rate": 1.0,
+          "mean_gated_bob_rate": 4.647127404399254,
+          "mean_rate_passed": 4.647127404399254,
+          "mean_bob_rate_all": 4.647127404399254,
+          "failed_check_counts": {},
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              1.0,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.61797841939939,
+              4.67202625171964
+            ],
+            "mean_rate_passed": [
+              4.61797841939939,
+              4.67202625171964
+            ],
+            "mean_bob_rate_all": [
+              4.61797841939939,
+              4.67202625171964
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.1947060045832321,
+          "median_instrumented_allocation_seconds": 0.1564525500016316,
+          "p95_instrumented_allocation_seconds": 0.2658508799977426
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "K=4",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.013615724391245365,
+          "gated_rate_difference_ci95": [
+            -0.014913092112234549,
+            -0.012385178239382679
+          ],
+          "gated_rate_ratio": 0.9970789948736318,
+          "gated_rate_ratio_ci95": [
+            0.9967913989265912,
+            0.9973484595825763
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.014187383560190447,
+          "gated_rate_difference_ci95": [
+            -0.016560402372266213,
+            -0.012144555196025775
+          ],
+          "gated_rate_ratio": 0.9969563558340154,
+          "gated_rate_ratio_ci95": [
+            0.9964396377724803,
+            0.9974005948521696
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.02829016925423744,
+          "gated_rate_difference_ci95": [
+            0.0245184326167172,
+            0.03214038265093859
+          ],
+          "gated_rate_ratio": 1.0061241968185712,
+          "gated_rate_ratio_ci95": [
+            1.0053129954035998,
+            1.0069543301542212
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.02771851008529236,
+          "gated_rate_difference_ci95": [
+            0.02384870341211327,
+            0.03170550645253047
+          ],
+          "gated_rate_ratio": 1.0060004452343267,
+          "gated_rate_ratio_ci95": [
+            1.0051676605914242,
+            1.0068552705831089
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.0005716591689450823,
+          "gated_rate_difference_ci95": [
+            -0.0015178313913029261,
+            0.0029015141630360564
+          ],
+          "gated_rate_ratio": 1.0001230134487822,
+          "gated_rate_ratio_ci95": [
+            0.999674212363084,
+            1.0006266019800323
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.009572215162327424,
+          "gated_rate_difference_ci95": [
+            0.0051470621369477335,
+            0.014286111392569833
+          ],
+          "gated_rate_ratio": 1.0020623400172113,
+          "gated_rate_ratio_ci95": [
+            1.0011051141324694,
+            1.003087882489849
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.0033071937223265735,
+          "gated_rate_difference_ci95": [
+            -0.012285849535094595,
+            0.0049612669157214516
+          ],
+          "gated_rate_ratio": 0.9992889294188451,
+          "gated_rate_ratio_ci95": [
+            0.9973462277829974,
+            1.001062093465042
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=4",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.0056933622710557685,
+          "gated_rate_difference_ci95": [
+            -0.0023237388208748656,
+            0.01303774301514071
+          ],
+          "gated_rate_ratio": 1.001226638624912,
+          "gated_rate_ratio_ci95": [
+            0.9994990641822636,
+            1.0028036354149117
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    },
+    {
+      "name": "K=5",
+      "layout_clusters": 40,
+      "unique_scenarios": 320,
+      "methods": [
+        {
+          "population": "K=5",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 936,
+          "pass_rate": 0.975,
+          "mean_gated_bob_rate": 4.542851325144317,
+          "mean_rate_passed": 4.659334692455711,
+          "mean_bob_rate_all": 4.657778364085118,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.925,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.294273947000072,
+              4.679115579573511
+            ],
+            "mean_rate_passed": [
+              4.630452946899997,
+              4.684534219622931
+            ],
+            "mean_bob_rate_all": [
+              4.629322798457855,
+              4.682327654506517
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 2.5219692255208503,
+          "median_instrumented_allocation_seconds": 2.0169763499998226,
+          "p95_instrumented_allocation_seconds": 3.3850158699977326
+        },
+        {
+          "population": "K=5",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 930,
+          "pass_rate": 0.96875,
+          "mean_gated_bob_rate": 4.289440878717764,
+          "mean_rate_passed": 4.4278099393215635,
+          "mean_bob_rate_all": 4.426770335216277,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 7,
+            "gamma_dep_ge_target": 4,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.915625,
+              0.9979166666666667
+            ],
+            "mean_gated_bob_rate": [
+              4.052551347338878,
+              4.423325052953446
+            ],
+            "mean_rate_passed": [
+              4.404498586334783,
+              4.448974572755184
+            ],
+            "mean_bob_rate_all": [
+              4.4033654373033,
+              4.447873746895994
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.21102435270828437,
+          "median_instrumented_allocation_seconds": 0.17056639999827894,
+          "p95_instrumented_allocation_seconds": 0.2922258599972338
+        },
+        {
+          "population": "K=5",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 309,
+          "pass_rate": 0.965625,
+          "mean_gated_bob_rate": 4.488909592468347,
+          "mean_rate_passed": 4.648708963074015,
+          "mean_bob_rate_all": 4.641133768188849,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 2,
+            "public_average_qos": 1,
+            "public_mean_rate_lower_ge_qos": 1,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.909375,
+              0.996875
+            ],
+            "mean_gated_bob_rate": [
+              4.229397875467182,
+              4.642443026769078
+            ],
+            "mean_rate_passed": [
+              4.630637474329958,
+              4.665595870603055
+            ],
+            "mean_bob_rate_all": [
+              4.618081941385759,
+              4.661342288276081
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.004981371875226159,
+          "median_instrumented_allocation_seconds": 0.004204049999316339,
+          "p95_instrumented_allocation_seconds": 0.006688584995572455
+        },
+        {
+          "population": "K=5",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 311,
+          "pass_rate": 0.971875,
+          "mean_gated_bob_rate": 4.509033497201381,
+          "mean_rate_passed": 4.639519997120392,
+          "mean_bob_rate_all": 4.641315227699861,
+          "failed_check_counts": {
+            "public_mean_rate_lower_ge_qos": 1,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.91875,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.259365542066047,
+              4.652286284809979
+            ],
+            "mean_rate_passed": [
+              4.612925921516499,
+              4.662376247763686
+            ],
+            "mean_bob_rate_all": [
+              4.6161595443133345,
+              4.663253397275242
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.0041226071872529245,
+          "median_instrumented_allocation_seconds": 0.003384199999345583,
+          "p95_instrumented_allocation_seconds": 0.00567548000763054
+        },
+        {
+          "population": "K=5",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 936,
+          "pass_rate": 0.975,
+          "mean_gated_bob_rate": 4.502146769434825,
+          "mean_rate_passed": 4.617586430189563,
+          "mean_bob_rate_all": 4.616026863540964,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.925,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.255501026924289,
+              4.638635350637031
+            ],
+            "mean_rate_passed": [
+              4.5863085284673195,
+              4.644723051226474
+            ],
+            "mean_bob_rate_all": [
+              4.585319623998425,
+              4.642658036124697
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.21563504677114528,
+          "median_instrumented_allocation_seconds": 0.17397250000431086,
+          "p95_instrumented_allocation_seconds": 0.29904479999404426
+        },
+        {
+          "population": "K=5",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 936,
+          "pass_rate": 0.975,
+          "mean_gated_bob_rate": 4.4890409784345495,
+          "mean_rate_passed": 4.604144593266205,
+          "mean_bob_rate_all": 4.602428803263819,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.925,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.243162848092429,
+              4.624949518224187
+            ],
+            "mean_rate_passed": [
+              4.573125975757935,
+              4.631961075834986
+            ],
+            "mean_bob_rate_all": [
+              4.572257889213476,
+              4.629732388696461
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.21568172489569026,
+          "median_instrumented_allocation_seconds": 0.1735396000003675,
+          "p95_instrumented_allocation_seconds": 0.2995169599988003
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "K=5",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.040704555709492496,
+          "gated_rate_difference_ci95": [
+            -0.05197421210962916,
+            -0.03094850442649093
+          ],
+          "gated_rate_ratio": 0.9910398661994074,
+          "gated_rate_ratio_ci95": [
+            0.9886159925124427,
+            0.9931215740328784
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.05381034670976792,
+          "gated_rate_difference_ci95": [
+            -0.06639410174853673,
+            -0.04198750271322538
+          ],
+          "gated_rate_ratio": 0.9881549399576579,
+          "gated_rate_ratio_ci95": [
+            0.9854503373410519,
+            0.9906973991611782
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.006249999999999978,
+          "pass_rate_difference_ci95": [
+            0.002083333333333326,
+            0.012499999999999956
+          ],
+          "gated_rate_difference": 0.2127058907170607,
+          "gated_rate_difference_ci95": [
+            0.18583610998686775,
+            0.24058860022210782
+          ],
+          "gated_rate_ratio": 1.0495882556098184,
+          "gated_rate_ratio_ci95": [
+            1.0436656520816951,
+            1.0557847884034983
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.006249999999999978,
+          "pass_rate_difference_ci95": [
+            0.002083333333333326,
+            0.012499999999999956
+          ],
+          "gated_rate_difference": 0.19960009971678527,
+          "gated_rate_difference_ci95": [
+            0.17387773273390544,
+            0.22714580774540377
+          ],
+          "gated_rate_ratio": 1.0465328944634975,
+          "gated_rate_ratio_ci95": [
+            1.040836128843829,
+            1.0527189145410987
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": 0.013105791000275424,
+          "gated_rate_difference_ci95": [
+            0.0037525418949028388,
+            0.02258233113014556
+          ],
+          "gated_rate_ratio": 1.0029195079891755,
+          "gated_rate_ratio_ci95": [
+            1.0008365658145064,
+            1.0050333015046389
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.006250000000000089,
+          "pass_rate_difference_ci95": [
+            -0.015625,
+            0.0
+          ],
+          "gated_rate_difference": -0.02012390473303416,
+          "gated_rate_difference_ci95": [
+            -0.04782857568142002,
+            -0.0008277460018842669
+          ],
+          "gated_rate_ratio": 0.9955369804314995,
+          "gated_rate_ratio_ci95": [
+            0.9893841134950804,
+            0.999816180467647
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.009375000000000022,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.021874999999999978
+          ],
+          "gated_rate_difference": 0.013237176966478081,
+          "gated_rate_difference_ci95": [
+            -0.0168623729670053,
+            0.05288316804769334
+          ],
+          "gated_rate_ratio": 1.0029488624561937,
+          "gated_rate_ratio_ci95": [
+            0.99626183143318,
+            1.0119447089398685
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=5",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0031249999999999334,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.009375000000000022
+          ],
+          "gated_rate_difference": -0.019992518766831502,
+          "gated_rate_difference_ci95": [
+            -0.0444118174343205,
+            0.01644868314164779
+          ],
+          "gated_rate_ratio": 0.9955661188192014,
+          "gated_rate_ratio_ci95": [
+            0.9901886249276134,
+            1.0036523100680903
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    },
+    {
+      "name": "K=6",
+      "layout_clusters": 40,
+      "unique_scenarios": 320,
+      "methods": [
+        {
+          "population": "K=6",
+          "method": "full_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 936,
+          "pass_rate": 0.975,
+          "mean_gated_bob_rate": 4.505827859095424,
+          "mean_rate_passed": 4.621361906764537,
+          "mean_bob_rate_all": 4.6202466162952955,
+          "failed_check_counts": {
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.925,
+              1.0
+            ],
+            "mean_gated_bob_rate": [
+              4.2606697969297205,
+              4.639575208443787
+            ],
+            "mean_rate_passed": [
+              4.594652962740951,
+              4.644575243211247
+            ],
+            "mean_bob_rate_all": [
+              4.59418017249094,
+              4.642809216895484
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 2.764980490520755,
+          "median_instrumented_allocation_seconds": 2.223529349999808,
+          "p95_instrumented_allocation_seconds": 3.7298742949997177
+        },
+        {
+          "population": "K=6",
+          "method": "random_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 877,
+          "pass_rate": 0.9135416666666667,
+          "mean_gated_bob_rate": 3.668527603304884,
+          "mean_rate_passed": 4.015720067471709,
+          "mean_bob_rate_all": 4.036267839510779,
+          "failed_check_counts": {
+            "empirical_dep_lower_ge_target": 48,
+            "public_average_qos": 19,
+            "public_mean_rate_lower_ge_qos": 21,
+            "gamma_dep_ge_target": 22,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.859375,
+              0.9479166666666666
+            ],
+            "mean_gated_bob_rate": [
+              3.447852073516397,
+              3.808952535207788
+            ],
+            "mean_rate_passed": [
+              3.986514114065546,
+              4.042699709437161
+            ],
+            "mean_bob_rate_all": [
+              4.007812570352121,
+              4.063914895382216
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.23085926437508988,
+          "median_instrumented_allocation_seconds": 0.18702440000197385,
+          "p95_instrumented_allocation_seconds": 0.3206806049980514
+        },
+        {
+          "population": "K=6",
+          "method": "gnn_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 295,
+          "pass_rate": 0.921875,
+          "mean_gated_bob_rate": 4.087586059417522,
+          "mean_rate_passed": 4.4339916576732445,
+          "mean_bob_rate_all": 4.479494213618345,
+          "failed_check_counts": {
+            "public_average_qos": 13,
+            "public_mean_rate_lower_ge_qos": 17,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.865625,
+              0.9625
+            ],
+            "mean_gated_bob_rate": [
+              3.831672744468396,
+              4.280121062539383
+            ],
+            "mean_rate_passed": [
+              4.405246279128644,
+              4.460994176374211
+            ],
+            "mean_bob_rate_all": [
+              4.457498334339158,
+              4.4988396703790485
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.00523935531260804,
+          "median_instrumented_allocation_seconds": 0.004308800000217161,
+          "p95_instrumented_allocation_seconds": 0.007493079999585464
+        },
+        {
+          "population": "K=6",
+          "method": "mlp_direct",
+          "layout_clusters": 40,
+          "rows": 320,
+          "unique_scenarios": 320,
+          "passed": 295,
+          "pass_rate": 0.921875,
+          "mean_gated_bob_rate": 4.090225998048211,
+          "mean_rate_passed": 4.436855319916704,
+          "mean_bob_rate_all": 4.482484030010449,
+          "failed_check_counts": {
+            "public_mean_rate_lower_ge_qos": 17,
+            "public_average_qos": 11,
+            "layout_bob_mean_gain_rule": 8
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.865625,
+              0.9625
+            ],
+            "mean_gated_bob_rate": [
+              3.833876519042242,
+              4.2817481879995425
+            ],
+            "mean_rate_passed": [
+              4.405211604899942,
+              4.465664220246923
+            ],
+            "mean_bob_rate_all": [
+              4.457037806148382,
+              4.50455364862464
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.004278603437478523,
+          "median_instrumented_allocation_seconds": 0.00349129999995057,
+          "p95_instrumented_allocation_seconds": 0.006062464997194187
+        },
+        {
+          "population": "K=6",
+          "method": "gnn_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 920,
+          "pass_rate": 0.9583333333333334,
+          "mean_gated_bob_rate": 4.236720519152969,
+          "mean_rate_passed": 4.420925759116141,
+          "mean_bob_rate_all": 4.433767605828833,
+          "failed_check_counts": {
+            "public_average_qos": 10,
+            "public_mean_rate_lower_ge_qos": 16,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.9041666666666667,
+              0.990625
+            ],
+            "mean_gated_bob_rate": [
+              3.992621825687925,
+              4.387976835001648
+            ],
+            "mean_rate_passed": [
+              4.389418451284956,
+              4.451075491350405
+            ],
+            "mean_bob_rate_all": [
+              4.403645045860169,
+              4.461885799274353
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.2356959236459981,
+          "median_instrumented_allocation_seconds": 0.1912388499986264,
+          "p95_instrumented_allocation_seconds": 0.3272040849966288
+        },
+        {
+          "population": "K=6",
+          "method": "mlp_short_pso",
+          "layout_clusters": 40,
+          "rows": 960,
+          "unique_scenarios": 320,
+          "passed": 920,
+          "pass_rate": 0.9583333333333334,
+          "mean_gated_bob_rate": 4.244052008878786,
+          "mean_rate_passed": 4.42857600926482,
+          "mean_bob_rate_all": 4.4416851721832185,
+          "failed_check_counts": {
+            "public_mean_rate_lower_ge_qos": 16,
+            "public_average_qos": 9,
+            "layout_bob_mean_gain_rule": 24
+          },
+          "bootstrap_95_percentile": {
+            "pass_rate": [
+              0.9041666666666667,
+              0.990625
+            ],
+            "mean_gated_bob_rate": [
+              4.000235100344459,
+              4.394983469364756
+            ],
+            "mean_rate_passed": [
+              4.397302560978249,
+              4.45797981095776
+            ],
+            "mean_bob_rate_all": [
+              4.411462243749703,
+              4.469448095410232
+            ]
+          },
+          "bootstrap_zero_pass_repetitions": 0,
+          "mean_instrumented_allocation_seconds": 0.23513879979156324,
+          "median_instrumented_allocation_seconds": 0.19051374999980908,
+          "p95_instrumented_allocation_seconds": 0.3272531000071467
+        }
+      ],
+      "paired_contrasts": [
+        {
+          "population": "K=6",
+          "first": "gnn_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.016666666666666607,
+          "pass_rate_difference_ci95": [
+            -0.027083333333333237,
+            -0.008333333333333304
+          ],
+          "gated_rate_difference": -0.2691073399424555,
+          "gated_rate_difference_ci95": [
+            -0.32828760731454826,
+            -0.21596939222895897
+          ],
+          "gated_rate_ratio": 0.9402757166145977,
+          "gated_rate_ratio_ci95": [
+            0.9277786641610379,
+            0.9515822525944775
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "mlp_short_pso",
+          "second": "full_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": -0.016666666666666607,
+          "pass_rate_difference_ci95": [
+            -0.027083333333333237,
+            -0.008333333333333304
+          ],
+          "gated_rate_difference": -0.2617758502166385,
+          "gated_rate_difference_ci95": [
+            -0.3196396145694522,
+            -0.20978509640343343
+          ],
+          "gated_rate_ratio": 0.9419028293128819,
+          "gated_rate_ratio_ci95": [
+            0.929601769731804,
+            0.9530495884416158
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "gnn_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.044791666666666674,
+          "pass_rate_difference_ci95": [
+            0.028124999999999956,
+            0.06145833333333339
+          ],
+          "gated_rate_difference": 0.5681929158480847,
+          "gated_rate_difference_ci95": [
+            0.48074896327401734,
+            0.6565110758028067
+          ],
+          "gated_rate_ratio": 1.1548830967869,
+          "gated_rate_ratio_ci95": [
+            1.1309474672044244,
+            1.17999137919184
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "mlp_short_pso",
+          "second": "random_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.044791666666666674,
+          "pass_rate_difference_ci95": [
+            0.028124999999999956,
+            0.06145833333333339
+          ],
+          "gated_rate_difference": 0.5755244055739017,
+          "gated_rate_difference_ci95": [
+            0.4897169486047932,
+            0.662628514897936
+          ],
+          "gated_rate_ratio": 1.156881579698467,
+          "gated_rate_ratio_ci95": [
+            1.1330542451478598,
+            1.181538490374732
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "gnn_short_pso",
+          "second": "mlp_short_pso",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.0073314897258169864,
+          "gated_rate_difference_ci95": [
+            -0.013013841098696877,
+            -0.003058457824363072
+          ],
+          "gated_rate_ratio": 0.9982725259467888,
+          "gated_rate_ratio_ci95": [
+            0.9969228456016487,
+            0.9992879281816152
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "gnn_direct",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.0,
+          "pass_rate_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "gated_rate_difference": -0.0026399386306890094,
+          "gated_rate_difference_ci95": [
+            -0.007196689665214517,
+            0.002602258194472348
+          ],
+          "gated_rate_ratio": 0.9993545738959293,
+          "gated_rate_ratio_ci95": [
+            0.998237457444915,
+            1.0006374404227443
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "gnn_short_pso",
+          "second": "gnn_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.03645833333333337,
+          "pass_rate_difference_ci95": [
+            0.02083333333333337,
+            0.05312499999999998
+          ],
+          "gated_rate_difference": 0.14913445973544626,
+          "gated_rate_difference_ci95": [
+            0.07874552996316134,
+            0.22538214643823018
+          ],
+          "gated_rate_ratio": 1.036484726576423,
+          "gated_rate_ratio_ci95": [
+            1.0188972593553083,
+            1.0562828717425743
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        },
+        {
+          "population": "K=6",
+          "first": "mlp_short_pso",
+          "second": "mlp_direct",
+          "layout_clusters": 40,
+          "pass_rate_difference": 0.03645833333333337,
+          "pass_rate_difference_ci95": [
+            0.02083333333333337,
+            0.05312499999999998
+          ],
+          "gated_rate_difference": 0.15382601083057423,
+          "gated_rate_difference_ci95": [
+            0.08345247899660638,
+            0.22974287490674028
+          ],
+          "gated_rate_ratio": 1.0376081935091062,
+          "gated_rate_ratio_ci95": [
+            1.0200445588266243,
+            1.0575181417468533
+          ],
+          "scope": "Paired pointwise percentile layout bootstrap; not a simultaneous hypothesis-test or global-optimality guarantee."
+        }
+      ]
+    }
+  ],
+  "new_pso_runs": 19200,
+  "objective_evaluations": 10800000,
+  "same_base_random_swarm_and_motion_keys": true,
+  "new_training_runs": 0,
+  "optimizer_steps": 0,
+  "new_label_rows": 0,
+  "test_used_for_selection": false,
+  "audit_used_for_repair": false,
+  "final_test_used": true,
+  "reserved_test_generated": true,
+  "normalizer_refitted_on_test": false,
+  "configuration_frozen_before_audit": true,
+  "bootstrap_scope": "Complete layout-cluster resampling; PSO seeds, K and power/DEP cases are not independent layout samples. Pointwise intervals.",
+  "timing_scope": "Per-case instrumented allocation wall time with loaded CPU models: graph construction is charged to neural methods; normalization/forward/delta and PSO including passive counters are included as applicable. Bank generation, model loading, audit and file I/O are separate. Parallel-run measurements are not isolated deployment latency.",
+  "scope": "Final simulator benchmark on reserved new layouts, separated into seen K=2..5 and unseen K=6. No new labels, neural training or test-driven selection. Diagnostic check mode uses different layouts and smaller budgets."
+}
