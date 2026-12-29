@@ -1,4 +1,4 @@
-"""S07. Doi chieu bao cao S05, S06 va tuy chon do thoi gian rieng."""
+"""S07.1. Bao cao toc do tung tinh huong va ty le dat tren tat ca luot."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -24,8 +24,8 @@ import scipy
 
 from ao_sca.compare_s07 import load, reconcile, summarize
 from ao_sca.run_s05 import _write_csv
-from ao_sca.timing_s07 import benchmark, timing_summary
-from physics_update.runtime import digest
+from ao_sca.timing_s07 import METHODS, benchmark, read_timing, timing_summary
+from physics_update.runtime import digest, read_json
 from physics_update.v2.scenario import open_runtime
 
 
@@ -50,93 +50,138 @@ def _check_timing_code(a, b):
             raise ValueError(f"Source changed since S06: {name}")
 
 
-def _show(table):
+def _show(table, controlled):
+    # Dong tong hop chi chua so luot va vi pham. Moi dong toc do co du dinh danh.
     for r in table:
-        if r["k"] not in ("all", "6"):
-            continue
-        rate = r["mean_rb_common"]
-        text = "n/a" if rate is None else f"{rate:.9f}"
-        print(f"{r['part']} | K={r['k']} | {r['method']}: {r['passed']}/{r['attempts']}"
-              f" ({r['pass_percent']:.4f}%), Rb={text} on {r['common_cases']} common cases,"
-              f" QoS fails={r['failed_qos']}, DEP fails={r['failed_dep']}", flush=True)
+        if r["k"] in ("all", "6"):
+            print(f"{r['part']} | K={r['k']} | {r['method']}: {r['passed']}/{r['attempts']}"
+                  f" ({r['pass_percent']:.4f}%), QoS fails={r['failed_qos']}, DEP fails={r['failed_dep']}")
+    if not controlled:
+        return
+    print("Controlled | Rb in bit/s/Hz per case, sample SD in parentheses, [passed/attempts]")
+    for c in controlled:
+        fields = []
+        for name in METHODS:
+            rb, sd = c[name + "_rb"], c[name + "_std_rb"]
+            value = "-" if rb is None else f"{rb:.6f}"
+            if name != "AO":
+                # Giu chu so co nghia neu do lech chuan nho hon 1e-6.
+                value += " (-)" if sd is None else f" ({sd:.6g})"
+            fields.append(f"{name} {value} [{c[name + '_passed']}/{c[name + '_attempts']}]")
+        print(f"Layout {c['layout_id']} K={c['k']} case={c['case_index']} "
+              f"{c['power_dbm']:g} dBm xi={c['xi']:.2f} | " + " | ".join(fields))
 
 
-def run(args, tests):
+def run(args, tests, previous=None):
     s05, s06 = _folder(args.s05, "S05"), _folder(args.s06, "S06")
     parts = [name for name in ("controlled", "sampled") if getattr(args, name)]
     groups, a, b, sources = load(s05, s06, parts)
-    table, paired, trials = summarize(groups)
+    table, paired, trials, controlled = summarize(groups)
     reconcile(table, a, b)
     print(f"Matched {len(paired)} cases and {len(trials)} audited runs.")
-    _show(table)
+    _show(table, controlled)
 
-    # Khong so truc tiep dong ho tu S05 (threads) va S06 (processes).
-    timing, times = None, []
-    if args.timing:
+    # Khong tu dong chay lai khi thieu du lieu do cu.
+    times, mode = [], "off"
+    if args.reuse_timing:
+        old = _folder(args.reuse_timing, "S07")
+        times = read_timing(old, previous, sources, controlled)
+        mode = "reused"
+        print(f"Reused {len(times)} timing rows from {old.name}. No solver replay.")
+    elif args.timing:
         _check_timing_code(a, b)
         times = benchmark(open_runtime(ROOT))
-        timing = timing_summary(times)
+        mode = "measured"
+    timing = timing_summary(times) if times else None
+    if timing:
         for name, item in timing.items():
             print(f"Controlled timing | {name}: {item['mean_seconds']:.6f} s/run,"
                   f" ratio to AO = {item['ratio_to_ao']:.3f}")
 
-    # Luu bao cao moi. Cac file goc chi duoc doc.
-    folder = BASE / datetime.now(timezone.utc).strftime("S07_%Y%m%d_%H%M%S_%fZ")
+    # Luu bao cao rieng, giu nguyen S05, S06 va bao cao S07 cu.
+    folder = BASE / datetime.now(timezone.utc).strftime("S07_1_%Y%m%d_%H%M%S_%fZ")
     folder.mkdir(exist_ok=False)
     files = {"comparison.csv": table, "paired_cases.csv": paired,
              "failures.csv": [t for t in trials if not t["passed"] or not t["feasible"]]}
+    if controlled:
+        # Dau gach ngang la khong co gia tri. JSON luu null de doc bang chuong trinh.
+        files["controlled_rates.csv"] = [
+            {key: "-" if value is None else value for key, value in c.items()} for c in controlled]
     if times:
         files["timing.csv"] = times
     for name, rows in files.items():
         _write_csv(folder / name, rows)
     names = ("compare_s07.py", "timing_s07.py", "run_s07.py", "tests/s07/test_comparison.py")
     report = dict(
-        stage="S07", report_schema="S07.1", tests_passed=tests, options=vars(args),
+        stage="S07", revision="S07.1", report_schema="S07.case_rates.v1",
+        tests_passed=tests, options=vars(args), timing_mode=mode,
         python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__,
         source_sha256_lf={n: digest(HERE / n, text=True) for n in names},
         inputs_sha256=sources, matched_cases=len(paired), audit_runs=len(trials),
         metrics=dict(AO="AO-SCA-Brent, final S05 solution",
                      pass_percent="All audited runs per solver, including search infeasible runs",
-                     common="AO passes and at least one seed passes for EACH PSO method",
-                     strict="AO and all six PSO runs pass",
-                     mean_rb="bit/s/Hz, average passed seeds per case, then equal case weights",
+                     controlled_rates="bit/s/Hz for one controlled case only. Use all passing audit"
+                                      " runs per method. Sample SD requires at least two passes.",
                      failures="Search infeasible OR audit failed. Negative slack means deficit",
-                     evaluations="Full S01 calls only. AO has additional inner computations",
                      timing="Controlled only, single process, mean per solve including initialization."
-                            " Excludes channel generation, evaluator setup, audit and file I/O"),
-        comparison=table, controlled_timing=timing,
+                            " Excludes channel generation, evaluator setup, audit and file I/O."
+                            " Timing repeats do not count as audit runs."),
+        comparison=table, controlled_rates=controlled, controlled_timing=timing,
         reports_sha256={n: digest(folder / n) for n, rows in files.items() if rows})
     path = folder / "summary.json"
     path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print("Report:", path)
-    print("S07 COMPLETE")
+    print("S07.1 COMPLETE")
+    return folder
 
 
-def main():
-    parser = argparse.ArgumentParser(description="S07 | Paired comparison of S05 and S06.2")
-    parser.add_argument("--check", action="store_true", required=True, help="run S07 unit tests")
-    parser.add_argument("--s05", help="S05 folder name, under results/ao_sca_baseline")
-    parser.add_argument("--s06", help="S06 folder name, under results/ao_sca_baseline")
+def _arguments(argv=None):
+    parser = argparse.ArgumentParser(description="S07.1 | Rates within each controlled case only")
+    parser.add_argument("--check", action="store_true", required=True, help="run S07.1 unit tests")
+    parser.add_argument("--s05", help="S05 folder name under results/ao_sca_baseline")
+    parser.add_argument("--s06", help="S06 folder name under results/ao_sca_baseline")
     parser.add_argument("--controlled", action="store_true", help="19 controlled cases")
     parser.add_argument("--sampled", action="store_true", help="1600 cases on 40 layouts")
-    parser.add_argument("--timing", action="store_true", help="replay the 19 controlled searches only")
-    args = parser.parse_args()
-    if args.timing and not args.controlled:
-        parser.error("--timing needs --controlled")
+    timing = parser.add_mutually_exclusive_group()
+    timing.add_argument("--timing", action="store_true", help="replay the 19 controlled searches only")
+    timing.add_argument("--reuse-timing", metavar="S07_FOLDER",
+                        help="reuse the timing file and input folders of a previous S07 run")
+    args = parser.parse_args(argv)
+    previous = None
+    if args.reuse_timing:
+        # Dung ten va pham vi goc tu summary.json, khong chon thu muc moi nhat.
+        src = _folder(args.reuse_timing, "S07")
+        previous = read_json(src / "summary.json")
+        if previous.get("stage") != "S07" or not previous.get("controlled_timing"):
+            parser.error("The S07 folder must include a completed timing benchmark")
+        options = previous["options"]
+        for name in ("s05", "s06"):
+            if getattr(args, name) and getattr(args, name) != options[name]:
+                parser.error(f"--{name} differs from the saved timing run")
+            setattr(args, name, options[name])
+        if not (args.controlled or args.sampled):
+            args.controlled, args.sampled = options["controlled"], options["sampled"]
+    if (args.timing or args.reuse_timing) and not args.controlled:
+        parser.error("Timing needs --controlled")
     if args.s05 or args.s06 or args.controlled or args.sampled:
         if not (args.s05 and args.s06 and (args.controlled or args.sampled)):
             parser.error("Supply --s05 and --s06 and select --controlled and/or --sampled")
+    return args, previous
+
+
+def main():
+    args, previous = _arguments()
     suite = unittest.defaultTestLoader.discover(str(HERE / "tests" / "s07"))
     result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
     if not result.wasSuccessful() or not result.testsRun or result.skipped:
-        raise SystemExit("S07 CHECK FAILED")
-    print("S07 CHECK PASSED", flush=True)
+        raise SystemExit("S07.1 CHECK FAILED")
+    print("S07.1 CHECK PASSED", flush=True)
     if args.s05:
-        try:
-            run(args, result.testsRun)
-        except (OSError, KeyError, TypeError, ValueError, ArithmeticError) as err:
-            raise SystemExit(f"S07 STOPPED: {err}") from err
+        run(args, result.testsRun, previous)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, KeyError, TypeError, ValueError, ArithmeticError) as err:
+        raise SystemExit(f"S07.1 STOPPED: {err}") from err

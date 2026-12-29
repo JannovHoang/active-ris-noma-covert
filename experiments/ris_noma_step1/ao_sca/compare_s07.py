@@ -1,10 +1,10 @@
-"""S07. Ghep dung tinh huong, giu ca luot truot va tinh R_b tren giao tap dat."""
+"""S07.1. Chi so sanh R_b giua cac phuong phap trong cung mot tinh huong."""
 from collections import Counter
 import csv
 from dataclasses import asdict
 import json
 from math import isclose, isfinite
-from statistics import mean
+from statistics import mean, stdev
 
 from compact12.testing.design import COUNTS, N_FIXED, NUMBER, SEEDS, grid
 from physics_update.runtime import digest, read_json
@@ -184,7 +184,9 @@ def collect(a, b, rows, parts):
     for key, case in sorted(expected.items()):
         _require(groups[key].keys() == set(tags), f"Missing PSO trial {key}")
         info = dict(part=key[0], layout_id=key[1], k=key[2], **case)
-        result.append((info, [groups[key][t] for t in tags]))
+        # Gan dinh danh day du de khong tron seed cua hai tinh huong cung K.
+        runs = [dict(**info, **groups[key][tag]) for tag in tags]
+        result.append((info, runs))
     return result
 
 
@@ -202,31 +204,49 @@ def load(s05, s06, parts):
     return groups, a, b, sources
 
 
-def _average(values):
-    return mean(values) if values else None
-
-
 def case_summary(info, runs):
-    # Moi tinh huong co cung trong so, ngay ca khi chi mot seed PSO dat.
-    out = dict(info)
-    counts = {}
+    """Giu so luot cua moi tinh huong. Chi nhom controlled co bang toc do."""
+    _require(info["part"] in SIZES and all(
+        all(r[key] == value for key, value in info.items()) for r in runs
+    ), "Mixed case identities in one report row")
+    expected = {("AO", None)} | {(name, seed) for name in NAMES.values() for seed in SEEDS}
+    _require(len(runs) == len(expected) and {(r["method"], r["seed"]) for r in runs} == expected,
+             "Missing or duplicate solver/seed in one case")
+    counts = dict(info)
+    rates = dict(info) if info["part"] == "controlled" else None
     for name in METHODS:
-        trials = [r for r in runs if r["method"] == name]
-        rates = [r["rb_test"] for r in trials if r["passed"]]
-        counts[name] = len(rates)
-        out[name + "_passed"] = len(rates)
-        out[name + "_rb"] = _average(rates)
-    out["common"] = all(counts.values())
-    out["strict"] = counts == {"AO": 1, "PSO5": len(SEEDS), "PSO60": len(SEEDS)}
-    return out
+        group = [r for r in runs if r["method"] == name]
+        passed = [r for r in group if r["passed"]]
+        counts[name + "_passed"] = len(passed)
+        counts[name + "_attempts"] = len(group)
+        if rates is None:
+            continue
+
+        # Mot AO duy nhat. PSO dung tat ca seed dat kiem dinh, khong chon seed tot nhat.
+        values = [r["rb_test"] for r in passed]
+        rates[name + "_passed"] = len(values)
+        rates[name + "_attempts"] = len(group)
+        rates[name + "_rb"] = mean(values) if values else None
+        # Do lech chuan mau co mau so n-1, can it nhat hai seed dat.
+        rates[name + "_std_rb"] = stdev(values) if len(values) >= 2 else None
+        if name != "AO":
+            rates[name + "_passed_seeds"] = "|".join(str(r["seed"]) for r in passed)
+    return counts, rates
 
 
 def summarize(groups):
-    paired = [case_summary(info, runs) for info, runs in groups]
-    trials = [dict(**info, **r) for info, runs in groups for r in runs]
+    # Loai R_b truoc khi thong ke theo K hoac tren nhieu bo tri.
+    paired, controlled, trials = [], [], []
+    for info, runs in groups:
+        counts, rates = case_summary(info, runs)
+        paired.append(counts)
+        if rates is not None:
+            controlled.append(rates)
+        trials.extend({k: v for k, v in r.items() if k != "rb_test"} for r in runs)
+
     table = []
     for part in sorted({p["part"] for p in paired}):
-        # Hai nhom khong gop chung. Tach K=6 de thay anh huong cua so luong luong.
+        # Khong gop 19 diem kiem soat voi 1600 tinh huong tren 40 bo tri.
         selections = [("all", COUNTS)] + [(str(k), [k]) for k in COUNTS]
         if part == "sampled":
             selections.append(("2-5", [2, 3, 4, 5]))
@@ -234,11 +254,9 @@ def summarize(groups):
             points = [p for p in paired if p["part"] == part and p["k"] in ks]
             if not points:
                 continue
-            common = [p for p in points if p["common"]]
-            strict = [p for p in points if p["strict"]]
             for name in METHODS:
                 rows = [r for r in trials if r["part"] == part and r["k"] in ks and r["method"] == name]
-                # Ty le dat luon dung tat ca luot. Chi R_b moi dung giao cac tinh huong dat.
+                # Mau so gom ca cac luot chua tim duoc nghiem kha thi khi tim kiem.
                 passed = sum(r["passed"] for r in rows)
                 failures = Counter(f for r in rows for f in r["failed"].split("|") if f)
                 deficits = [-r["qos_test_slack"] for r in rows if r["qos_test_slack"] < 0]
@@ -249,17 +267,11 @@ def summarize(groups):
                     infeasible_but_passed=sum(not r["feasible"] and r["passed"] for r in rows),
                     feasible_but_failed=sum(r["feasible"] and not r["passed"] for r in rows),
                     cases_with_pass=sum(p[name + "_passed"] > 0 for p in points),
-                    cases_all_pass=sum(p[name + "_passed"] == (1 if name == "AO" else len(SEEDS))
-                                       for p in points),
-                    common_cases=len(common), mean_rb_common=_average([p[name + "_rb"] for p in common]),
-                    strict_cases=len(strict), mean_rb_strict=_average([p[name + "_rb"] for p in strict]),
+                    cases_all_pass=sum(p[name + "_passed"] == p[name + "_attempts"] for p in points),
                     failed_qos=failures["public_qos"], failed_dep=failures["dep"],
                     failed_outage=failures["bob_outage"], failed_sic=failures["sic"],
-                    max_qos_deficit=max(deficits, default=None),
-                    mean_evaluations=mean(r["evaluations"] for r in rows),
-                    mean_init_rate_calls=mean(r["init_rate_calls"] for r in rows),
-                    mean_derivative_calls=mean(r["derivative_calls"] for r in rows)))
-    return table, paired, trials
+                    max_qos_deficit=max(deficits, default=None)))
+    return table, paired, trials, controlled
 
 
 def reconcile(table, a, b):

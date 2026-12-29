@@ -1,7 +1,13 @@
-"""S07. Kiem tra ghep cap, mau so va cach tinh toc do khi mot so seed truot."""
-import json
-import unittest
+"""S07.1. Kiem tra dinh danh, toc do theo tung tinh huong va su dung lai thoi gian."""
+import csv
+from contextlib import redirect_stdout
 from dataclasses import asdict
+from io import StringIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
 
 from compact12.testing.design import COUNTS, SEEDS
 from physics_update.v2.scenario import P
@@ -10,7 +16,9 @@ from ao_sca.bounds import CONFIG
 from ao_sca.compare_s07 import (_ao, _flag, _key, _pso, _trial, collect, design,
                                 reconcile, summarize, validate_reports)
 from ao_sca.pso_baseline import SWEEPS
-from ao_sca.timing_s07 import METHODS, schedule, timing_summary
+from ao_sca import run_s07
+from ao_sca.timing_s07 import METHODS, read_timing, schedule, timing_summary
+from physics_update.runtime import digest
 
 
 def sample():
@@ -113,7 +121,7 @@ class TestInput(unittest.TestCase):
 
     def test_counters_reconciled(self):
         groups = collect(self.a, self.b, self.rows, self.parts)
-        table, _, _ = summarize(groups)
+        table, _, _, _ = summarize(groups)
         self.a["summary"]["controlled"] = dict(cases=19, found=19, passed=18, failed_checks={})
         with self.assertRaises(ValueError):
             reconcile(table[:1], self.a, self.b)
@@ -127,34 +135,176 @@ class TestComparison(unittest.TestCase):
     def fail(run):
         run.update(passed=False, failed="public_qos", qos_test_slack=-.001, rb_test=99.)
 
-    def test_equal_weight_per_case_and_no_best_seed(self):
-        # Trung binh hai seed dat (2 va 6) la 4. Tinh huong sau co ca ba seed dat 10.
+    def test_same_k_different_cases_are_never_pooled(self):
+        # Hai diem cung K nhung khac cong suat. Seed truot khong duoc tinh vao R_b.
         runs = self.groups[0][1]
         self.fail(runs[1])
         runs[2]["rb_test"], runs[3]["rb_test"] = 2., 6.
         for run in self.groups[1][1][1:4]:
             run["rb_test"] = 10.
-        stats = summarize(self.groups)[0][1]
-        self.assertEqual((stats["passed"], stats["attempts"]), (5, 6))
-        self.assertEqual(stats["common_cases"], 2)
-        self.assertEqual(stats["strict_cases"], 1)
-        self.assertEqual(stats["mean_rb_common"], 7.)
-        self.assertEqual(stats["mean_rb_strict"], 10.)
+        table, paired, trials, rates = summarize(self.groups)
+        self.assertEqual([p["PSO5_rb"] for p in rates], [4., 10.])
+        self.assertEqual(rates[0]["PSO5_passed_seeds"], "202|303")
+        self.assertAlmostEqual(rates[0]["PSO5_std_rb"], 8. ** .5)
+        self.assertEqual(rates[1]["PSO5_std_rb"], 0.)
+        self.assertEqual((table[1]["passed"], table[1]["attempts"]), (5, 6))
+        for r in table + paired + trials:
+            self.assertFalse(any("rb" in key.lower() for key in r))
 
-    def test_empty_intersection_does_not_mean_zero_rate(self):
+    def test_seed_from_another_case_rejected(self):
+        self.groups[0][1][1] = self.groups[1][1][1]
+        with self.assertRaisesRegex(ValueError, "Mixed case"):
+            summarize(self.groups)
+
+    def test_no_pass_is_missing_but_real_zero_is_kept(self):
         self.fail(self.groups[0][1][0])
-        for run in self.groups[1][1][4:]:
-            self.fail(run)
-        for row in summarize(self.groups)[0]:
-            self.assertEqual(row["common_cases"], 0)
-            self.assertIsNone(row["mean_rb_common"])
-            self.assertIsNone(row["mean_rb_strict"])
+        for r in self.groups[0][1][4:]:
+            self.fail(r)
+        self.groups[1][1][0]["rb_test"] = 0.
+        first, other = summarize(self.groups)[3]
+        self.assertIsNone(first["AO_rb"])
+        self.assertIsNone(first["PSO60_rb"])
+        self.assertIsNone(first["PSO60_std_rb"])
+        self.assertEqual(first["PSO60_passed"], 0)
+        self.assertEqual(other["AO_rb"], 0.)
+        self.assertIsNone(other["AO_std_rb"])
 
-    def test_timing_balanced_and_missing_replay(self):
+    def test_one_passing_seed_has_no_sample_sd(self):
+        for r in self.groups[0][1][1:3]:
+            self.fail(r)
+        r = summarize(self.groups)[3][0]
+        self.assertEqual(r["PSO5_passed"], 1)
+        self.assertEqual(r["PSO5_rb"], 4.)
+        self.assertIsNone(r["PSO5_std_rb"])
+        self.assertEqual(r["PSO5_passed_seeds"], "303")
+
+    def test_sampled_cases_have_no_rb_output(self):
+        for info, runs in self.groups:
+            info["part"] = "sampled"
+            for r in runs:
+                r["part"] = "sampled"
+                r["rb_test"] = 987.123
+        table, paired, trials, rates = summarize(self.groups)
+        self.assertEqual(rates, [])
+        self.assertNotIn("987.123", json.dumps([table, paired, trials]))
+        out = StringIO()
+        with redirect_stdout(out):
+            run_s07._show(table, rates)
+        self.assertNotIn("Rb", out.getvalue())
+
+    def test_changing_rates_cannot_change_aggregate_statistics(self):
+        before = summarize(self.groups)
+        for r in self.groups[1][1]:
+            r["rb_test"] *= 2
+        after = summarize(self.groups)
+        self.assertEqual(before[:3], after[:3])
+        self.assertEqual(before[3][0], after[3][0])
+        self.assertNotEqual(before[3][1], after[3][1])
+
+
+class TestTiming(unittest.TestCase):
+    def setUp(self):
+        # Tao bang thoi gian nho trong thu muc tam. Khong goi bo giai.
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name).resolve() / "S07_example"
+        self.folder.mkdir()
+        self.file = self.folder / "timing.csv"
+        self.points = summarize(collect(*sample(), ["controlled"]))[3]
+        self.rows = []
+        for c in self.points:
+            point = {k: c[k] for k in ("part", "layout_id", "k", "case_index", "power_dbm", "xi")}
+            for repeat, seed, methods in schedule():
+                for pos, name in enumerate(methods, 1):
+                    self.rows.append(dict(**point, method=name, repeat=repeat, position=pos,
+                                          seed=None if name == "AO" else seed, seconds=.01 * pos))
+        self.sources = {"S05_example": "a", "S06_example": "b", "trials.csv": "c"}
+        self.previous = dict(stage="S07", controlled_timing=timing_summary(self.rows),
+                             inputs_sha256=self.sources,
+                             options=dict(s05="S05_example", s06="S06_example",
+                                          controlled=True, sampled=True, timing=True))
+        self.save()
+
+    def save(self):
+        with self.file.open("w", newline="", encoding="utf-8-sig") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(self.rows[0]))
+            writer.writeheader()
+            writer.writerows(self.rows)
+        self.previous["reports_sha256"] = {"timing.csv": digest(self.file)}
+        (self.folder / "summary.json").write_text(json.dumps(self.previous), encoding="utf-8")
+
+    def reuse(self):
+        return read_timing(self.folder, self.previous, self.sources, self.points)
+
+    def test_timing_balanced_and_reused(self):
         for name in METHODS:
             self.assertEqual(sorted(seq.index(name) for _, _, seq in schedule()), [0, 1, 2])
-        rows = [dict(k=2, case_index=i, repeat=j, method=m, seconds=1.)
-                for i in range(19) for j, _, seq in schedule() for m in seq]
-        self.assertEqual(timing_summary(rows)["AO"]["runs"], 57)
+        rows = self.reuse()
+        self.assertEqual(len(rows), 171)
+        self.assertEqual(timing_summary(rows), self.previous["controlled_timing"])
+
+    def test_reuse_inherits_folders_and_scope(self):
+        with patch.object(run_s07, "BASE", self.folder.parent.resolve()):
+            args, prev = run_s07._arguments(["--check", "--reuse-timing", self.folder.name])
+        self.assertEqual((args.s05, args.s06), ("S05_example", "S06_example"))
+        self.assertTrue(args.controlled and args.sampled)
+        self.assertFalse(args.timing)
+        self.assertEqual(prev["controlled_timing"], self.previous["controlled_timing"])
+
+    def test_reuse_only_copies_timing_and_keeps_rates_per_case(self):
+        # Xac nhan che do reuse khong goi lai benchmark hay nap mo phong.
+        for name in ("S05_example", "S06_example"):
+            path = self.folder.parent / name
+            path.mkdir()
+            (path / "summary.json").write_text("{}", encoding="utf-8")
+        groups = collect(*sample(), ["controlled"])
+        groups[0][1][0].update(passed=False, failed="public_qos", qos_test_slack=-.01)
+        with (patch.object(run_s07, "BASE", self.folder.parent),
+              patch.object(run_s07, "load", return_value=(groups, {}, {}, self.sources)),
+              patch.object(run_s07, "reconcile"),
+              patch.object(run_s07, "open_runtime", side_effect=AssertionError),
+              patch.object(run_s07, "benchmark", side_effect=AssertionError),
+              redirect_stdout(StringIO())):
+            args, prev = run_s07._arguments(["--check", "--reuse-timing", self.folder.name, "--controlled"])
+            dest = run_s07.run(args, 1, prev)
+        data = json.loads((dest / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["timing_mode"], "reused")
+        self.assertEqual(data["controlled_timing"], self.previous["controlled_timing"])
+        self.assertEqual((dest / "timing.csv").read_bytes(), self.file.read_bytes())
+        self.assertEqual(len(data["controlled_rates"]), 19)
+        self.assertIsNone(data["controlled_rates"][0]["AO_rb"])
+        with (dest / "controlled_rates.csv").open(encoding="utf-8-sig", newline="") as fp:
+            self.assertEqual(next(csv.DictReader(fp))["AO_rb"], "-")
+        for row in data["comparison"]:
+            self.assertFalse(any("rb" in key.lower() for key in row))
+
+    def test_missing_or_changed_timing_fails_closed(self):
+        self.file.write_text("changed", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "changed timing"):
+            self.reuse()
+        self.file.unlink()
         with self.assertRaises(ValueError):
-            timing_summary(rows[1:])
+            self.reuse()
+
+    def test_different_input_rejected(self):
+        with self.assertRaisesRegex(ValueError, "matching timing"):
+            read_timing(self.folder, self.previous, {"trials.csv": "other"}, self.points)
+
+    def test_incomplete_duplicate_or_wrong_seed(self):
+        last = self.rows.pop()
+        self.save()
+        with self.assertRaises(ValueError):
+            self.reuse()
+        self.rows.append(self.rows[0])
+        self.save()
+        with self.assertRaises(ValueError):
+            self.reuse()
+        self.rows[-1] = dict(last, seed=999)
+        self.save()
+        with self.assertRaises(ValueError):
+            self.reuse()
+
+    def test_inconsistent_summary_rejected(self):
+        self.previous["controlled_timing"]["AO"]["mean_seconds"] += 1
+        with self.assertRaises(ValueError):
+            self.reuse()
